@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
+  <title>Ремонт автомобилей, Шиномонтаж - работаем быстро, цены низкие.</title>
+  <meta name="description" content="Диагностика, ремонт АКПП, ремонт двигателей, плановое ТО, замена масла в агрегатах.">
+  <meta name="HandheldFriendly" content="true">
+  <meta name="format-detection" content="telephone=no,email=no,address=no">
+
+  <link rel="icon" href="logo.png">
+  <link rel="apple-touch-icon" sizes="300x300" href="logo.png">
+  <link rel="image_src" href="logo.png">
+
+  <meta property="og:image" content="logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ремонт автомобилей, Шиномонтаж - работаем быстро, цены низкие.">
+  <meta property="og:description" content="Диагностика, ремонт АКПП, ремонт двигателей, плановое ТО, замена масла в агрегатах.">
+  <meta property="og:url" content="https://womens-auto-league.taplink.ws/">
+  <meta property="og:site_name" content="womens-auto-league.taplink.ws">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.2.10/iframeResizer.min.js"></script>
+
+  <style>
+    :root {
+      --color-primary: #0e5f66;
+      --color-card: #eef9fd;
+      --color-link-bg: rgba(207, 247, 255, 0.70);
+      --color-page-bg: #a3e7e7;
+      --radius: 5px;
+
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-heading: 'Montserrat', 'Lato', sans-serif;
+
+      --fs-body: 15px;
+      --fs-link-title: 16px;
+      --fs-link-subtitle: 13px;
+      --fs-heading-h3: 22px;
+
+      --content-width: 640px;
+      --nav-height: 48px;
+    }
+
+    @media (max-width: 480px) {
+      :root {
+        --fs-body: 14px;
+        --fs-link-title: 15px;
+        --fs-link-subtitle: 12px;
+        --fs-heading-h3: 19px;
+        --nav-height: 42px;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      min-height: 100%;
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      color: var(--color-primary);
+      background-color: var(--color-page-bg);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* ФОН + ОБЛАКА */
+    .theme-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -2;
+      background-color: var(--color-page-bg);
+      background-image: url('https://taplink.st/s/i/themes/1302371.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .theme-clouds-dark {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      min-width: 640px;
+      z-index: -1;
+      background-image: url('https://taplink.st/p/9/d/6/0/35470790.svg');
+      background-repeat: no-repeat;
+      background-size: 100%;
+      background-position: 50% 0%;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+
+    .main {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .content {
+      width: 100%;
+      max-width: var(--content-width);
+      padding: 0 16px 40px;
+    }
+
+    /* ЛОГОТИП */
+    .block-avatar {
+      text-align: center;
+      padding: 20px 0 8px;
+    }
+    .block-avatar img {
+      width: 200px;
+      height: auto;
+      display: inline-block;
+      margin: 0 auto;
+      background: transparent;
+      border-radius: 0;
+    }
+
+    .block-text {
+      text-align: center;
+      font-size: var(--fs-body);
+      color: var(--color-primary);
+      padding: 10px 4px;
+      line-height: 1.5;
+    }
+
+    .block-text.text-h3 {
+      font-family: var(--font-heading);
+      font-size: var(--fs-heading-h3);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.3;
+      letter-spacing: 0.3px;
+      color: var(--color-primary);
+      padding: 14px 4px;
+    }
+
+    .block-text.block-bio {
+      font-size: var(--fs-body);
+      padding-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .block-text b { font-weight: 700; }
+
+    .subheading {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      text-align: center;
+      padding: 12px 4px 4px;
+    }
+
+    /* ЛИПКАЯ НАВИГАЦИЯ */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #ffffff;
+      box-shadow: 0 2px 12px rgba(14, 95, 102, 0.14);
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      margin-top: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      white-space: nowrap;
+    }
+
+    .sticky-nav::-webkit-scrollbar { display: none; }
+
+    .sticky-nav ul {
+      display: flex;
+      padding: 0;
+      margin: 0;
+      min-width: 100%;
+    }
+
+    .sticky-nav li { flex: 1 0 auto; }
+
+    .sticky-nav a {
+      display: block;
+      padding: 12px 14px;
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      text-align: center;
+      border-bottom: 3px solid transparent;
+      transition: background-color .2s, border-color .2s, color .2s;
+      white-space: nowrap;
+    }
+
+    .sticky-nav a:hover {
+      background-color: var(--color-card);
+      border-bottom-color: var(--color-primary);
+    }
+
+    .sticky-nav a.active {
+      background-color: var(--color-card);
+      border-bottom-color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .sticky-nav a { padding: 11px 14px; font-size: 11.5px; }
+    }
+
+    @media (max-width: 480px) {
+      .sticky-nav a { padding: 10px 12px; font-size: 11px; }
+    }
+
+    [id] { scroll-margin-top: calc(var(--nav-height) + 16px); }
+
+    /* БЛОК ССЫЛКИ */
+    .link-block {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      padding: 14px 18px;
+      margin: 10px 0;
+      background-color: var(--color-link-bg);
+      border-radius: var(--radius);
+      border: 1px solid rgba(207, 247, 255, 0.9);
+      color: var(--color-primary);
+      transition: background-color .2s, transform .1s;
+      cursor: pointer;
+    }
+
+    .link-block:hover { background-color: rgba(207, 247, 255, 1); }
+    .link-block:active { transform: scale(0.99); }
+
+    .link-block .link-icon {
+      flex-shrink: 0;
+      width: 26px; height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 14px;
+      color: var(--color-primary);
+    }
+
+    .link-block .link-icon svg {
+      width: 22px; height: 22px;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    .link-block .link-body { flex: 1 1 auto; min-width: 0; }
+
+    .link-block .link-title {
+      font-family: var(--font-heading);
+      font-size: var(--fs-link-title);
+      font-weight: 600;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: var(--color-primary);
+      letter-spacing: 0.3px;
+      word-wrap: break-word;
+    }
+
+    .link-block .link-subtitle {
+      font-family: var(--font-body);
+      font-size: var(--fs-link-subtitle);
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--color-primary);
+      margin-top: 3px;
+      text-transform: none;
+    }
+
+    /* БРЕНДОВЫЕ КНОПКИ СОЦСЕТЕЙ */
+    .link-block.brand {
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .link-block.brand .link-icon { color: #ffffff; }
+    .link-block.brand .link-title { color: #ffffff; }
+    .link-block.brand .link-subtitle { color: rgba(255, 255, 255, 0.88); }
+
+    .link-block.brand-telegram { background-color: #0088cc; }
+    .link-block.brand-telegram:hover { background-color: #0077b3; }
+
+    .link-block.brand-viber { background-color: #7360f2; }
+    .link-block.brand-viber:hover { background-color: #5c4ad4; }
+
+    .link-block.brand-instagram {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+    .link-block.brand-instagram:hover {
+      background: linear-gradient(45deg, #e6683c 0%, #dc2743 50%, #bc1888 100%);
+    }
+
+    .link-block.brand-tiktok { background-color: #000000; }
+    .link-block.brand-tiktok:hover { background-color: #222222; }
+
+    .break-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 0;
+      color: var(--color-primary);
+      opacity: 0.55;
+    }
+
+    .break-block svg {
+      width: 22px; height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* МЕДИА-БЛОК */
+    .media-block {
+      background-color: var(--color-card);
+      border-radius: var(--radius);
+      padding: 6px 16px;
+      margin: 10px 0;
+    }
+
+    .media-block li {
+      display: flex;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(14, 95, 102, 0.10);
+    }
+
+    .media-block li:last-child { border-bottom: none; }
+
+    .media-block .media-icon {
+      flex-shrink: 0;
+      width: 22px; height: 22px;
+      margin-right: 12px;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+    }
+
+    .media-block .media-icon svg {
+      width: 20px; height: 20px;
+      fill: currentColor;
+      stroke: none;
+    }
+
+    .media-block .media-body { flex: 1 1 auto; min-width: 0; }
+
+    .media-block .media-title {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-primary);
+      line-height: 1.3;
+    }
+
+    .media-block .media-text {
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--color-primary);
+      opacity: 0.8;
+      line-height: 1.35;
+      margin-top: 3px;
+    }
+
+    .media-block.media-schedule li {
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+
+    .media-block.media-schedule .media-title,
+    .media-block.media-schedule .media-text {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .media-block.media-schedule .media-text {
+      font-weight: 400;
+      opacity: 1;
+    }
+
+    /* ПРАЙС-ТАБЛИЦА */
+    .price-section {
+      background-color: var(--color-card);
+      border-radius: var(--radius);
+      padding: 18px 18px 10px;
+      margin: 10px 0;
+    }
+
+    .price-category {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid rgba(14, 95, 102, 0.18);
+    }
+
+    .price-category:first-child { margin-top: 0; }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(14, 95, 102, 0.08);
+    }
+
+    .price-item:last-child { border-bottom: none; }
+
+    .price-name {
+      flex: 1 1 auto;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--color-primary);
+      line-height: 1.35;
+    }
+
+    .price-value {
+      flex-shrink: 0;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-primary);
+      white-space: nowrap;
+    }
+
+    .price-note {
+      font-family: var(--font-body);
+      font-size: 12px;
+      color: var(--color-primary);
+      opacity: 0.7;
+      text-align: center;
+      padding: 6px 0 8px;
+    }
+
+    /* HTML-БЛОК (iframe) */
+    .html-block {
+      margin: 10px 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background-color: transparent;
+    }
+
+    .html-block iframe {
+      display: block;
+      width: 100%;
+      border: none;
+    }
+
+    #elfReviews {
+      display: block;
+      width: 100%;
+      border: none;
+      min-height: 300px;
+    }
+
+    .yandex-reviews-wrapper {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+
+    .yandex-reviews-wrapper iframe {
+      width: 100%; height: 100%;
+      border: 1px solid #e6e6e6;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    .yandex-reviews-caption {
+      box-sizing: border-box;
+      text-decoration: none;
+      color: #b3b3b3;
+      font-size: 10px;
+      font-family: 'YS Text', sans-serif;
+      padding: 0 16px;
+      position: absolute;
+      bottom: 8px;
+      width: 100%;
+      text-align: center;
+      left: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+      max-height: 14px;
+      white-space: nowrap;
+    }
+
+    /* КАРТА ЯНДЕКС */
+    .yandex-map-wrapper {
+      width: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background-color: var(--color-card);
+      box-shadow: 0 2px 10px rgba(14, 95, 102, 0.08);
+    }
+
+    .yandex-map-wrapper iframe {
+      display: block;
+      width: 100%;
+      height: 350px;
+      border: none;
+    }
+
+    @media (max-width: 600px) {
+      .yandex-map-wrapper iframe { height: 300px; }
+    }
+
+    @media (max-width: 600px) {
+      .content { padding: 0 12px 32px; }
+      .link-block { padding: 12px 14px; }
+      .link-block .link-icon { width: 22px; height: 22px; margin-right: 10px; }
+      .media-block { padding: 4px 12px; }
+      .yandex-reviews-wrapper { height: 380px; }
+      .price-section { padding: 14px 14px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="theme-bg"></div>
+  <div class="theme-clouds-dark"></div>
+
+  <div class="main">
+    <div class="content">
+
+      <div id="top"></div>
+
+      <!-- ЛОГОТИП -->
+      <div class="block-avatar">
+        <img src="logo.png"
+             onerror="this.onerror=null;this.src='https://taplink.st/a/2/e/9/0/be04a4.png?1';"
+             alt="Женская авто Лига">
+      </div>
+
+      <div class="block-text text-h3">
+        <b>Женская авто Лига</b>
+      </div>
+
+      <div class="block-text block-bio">
+        Мы — команда профессионалов в мире автосервиса.
+        Страсть к спорту и мастерство автомеханика — основа нашей работы.
+        С нами ваш автомобиль всегда будет в надежных руках!
+      </div>
+
+      <nav class="sticky-nav" id="stickyNav" aria-label="Навигация по странице">
+        <ul>
+          <li><a href="#top" class="active">В начало</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#price">Прайс</a></li>
+          <li><a href="#promo">Акция</a></li>
+          <li><a href="#contact">Связь</a></li>
+          <li><a href="#schedule">Режим работы</a></li>
+          <li><a href="#location">Местонахождение</a></li>
+        </ul>
+      </nav>
+
+      <a class="link-block" href="tel:+375297600536">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <div class="link-body">
+          <div class="link-title">+375 29 760 0536</div>
+          <div class="link-subtitle">запись по телефону</div>
+        </div>
+      </a>
+
+      <div class="break-block">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+
+      <div class="block-text text-h3" id="reviews">
+        <b>ОТЗЫВЫ О НАС</b>
+      </div>
+
+      <div class="html-block">
+        <iframe id="elfReviews"
+                onload="iFrameResize(this)"
+                src="https://a24ee82c351e4f17ae64b357730d2b7d.elf.site"
+                style="width: 100%; border: none;">
+        </iframe>
+      </div>
+
+      <div class="html-block">
+        <div class="yandex-reviews-wrapper">
+          <iframe src="https://yandex.ru/maps-reviews-widget/142430240758?comments"
+                  loading="lazy" allowfullscreen></iframe>
+          <a class="yandex-reviews-caption"
+             href="https://yandex.by/maps/org/women_s_auto_league/142430240758/"
+             target="_blank" rel="noopener">
+            Women’s auto league на карте Минской области — Яндекс&nbsp;Карты
+          </a>
+        </div>
+      </div>
+
+      <div class="break-block">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+
+      <div class="block-text text-h3" id="services">
+        <b>УСЛУГИ</b>
+      </div>
+
+      <div class="subheading">Услуги СТО</div>
+
+      <div class="media-block">
+        <ul>
+          <li>
+            <div class="media-icon"><svg viewBox="0 0 24 24"><path d="M7 12l5-5 5 5M12 7v10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="media-body">
+              <div class="media-title">Диагностика и Ремонт Электромобилей</div>
+              <div class="media-text">ремонт подвески, ремонт и диагностика электрики, ремонт и восстановление аккумуляторной батареи</div>
+            </div>
+          </li>
+          <li>
+            <div class="media-icon"><svg viewBox="0 0 24 24"><path d="M7 12l5-5 5 5M12 7v10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="media-body">
+              <div class="media-title">Техническое обслуживание коробок передач</div>
+              <div class="media-text">замена, ремонт, диагностика</div>
+            </div>
+          </li>
+          <li>
+            <div class="media-icon"><svg viewBox="0 0 24 24"><path d="M7 12l5-5 5 5M12 7v10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="media-body">
+              <div class="media-title">Техническое обслуживание двигателей</div>
+              <div class="media-text">диагностика, ремонт, замена</div>
+            </div>
+          </li>
+          <li>
+            <div class="media-icon"><svg viewBox="0 0 24 24"><path d="M7 12l5-5 5 5M12 7v10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="media-body">
+              <div class="media-title">Ремонт и замена сцепления</div>
+            </div>
+          </li>
+          <li>
+            <div class="media-icon"><svg viewBox="0 0 24 24"><path d="M7 12l5-5 5 5M12 7v10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="media-body">
+              <div class="media-title">Плановое Техническое Обслуживание</div>
+              <div class="media-text">замена масла в агрегатах, замена фильтров, дисков, колодок, диагностика</div>
+            </div>
+          </li>
+          <li>
+            <div class="media-icon"><svg viewBox="0 0 24 24"><path d="M7 12l5-5 5 5M12 7v10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="media-body">
+              <div class="media-title">Обслуживание Кондиционеров</div>
+              <div class="media-text">ремонт, диагностика, заправка, чистка</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="subheading">Услуги шиномонтажа</div>
+
+      <div class="media-block">
+        <ul>
+          <li>
+            <div class="media-icon"><svg viewBox="0 0 24 24"><path d="M7 12l5-5 5 5M12 7v10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="media-body"><div class="media-title">для легковых авто</div></div>
+          </li>
+          <li>
+            <div class="media-icon"><svg viewBox="0 0 24 24"><path d="M7 12l5-5 5 5M12 7v10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="media-body"><div class="media-title">для джипов, кроссоверов, микроавтобусов</div></div>
+          </li>
+          <li>
+            <div class="media-icon"><svg viewBox="0 0 24 24"><path d="M7 12l5-5 5 5M12 7v10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="media-body">
+              <div class="media-title">дополнительные услуги</div>
+              <div class="media-text">ремонт шин и камер, подкачка, балансировка, диагностика</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <a class="link-block" href="tel:+375297600536">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <div class="link-body">
+          <div class="link-title">+375 29 760 0536</div>
+          <div class="link-subtitle">консультация по телефону</div>
+        </div>
+      </a>
+
+      <div class="break-block">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+
+      <div class="block-text text-h3" id="price">
+        <b>ПРАЙС</b>
+      </div>
+
+      <div class="price-section">
+        <div class="price-category">Услуги СТО</div>
+
+        <div class="price-item">
+          <span class="price-name" data-service="Диагностика и ремонт электромобилей">Диагностика и ремонт электромобилей</span>
+          <span class="price-value">от 60 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Ремонт подвески электромобиля">Ремонт подвески электромобиля</span>
+          <span class="price-value">от 80 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Ремонт и диагностика электрики электромобиля">Ремонт и диагностика электрики электромобиля</span>
+          <span class="price-value">от 60 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Восстановление аккумуляторной батареи">Восстановление аккумуляторной батареи</span>
+          <span class="price-value">от 200 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Замена масла в АКПП">Замена масла в АКПП</span>
+          <span class="price-value">от 60 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Ремонт АКПП">Ремонт АКПП</span>
+          <span class="price-value">от 150 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Диагностика АКПП">Диагностика АКПП</span>
+          <span class="price-value">от 40 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Замена масла в двигателе">Замена масла в двигателе</span>
+          <span class="price-value">от 40 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Ремонт двигателя">Ремонт двигателя</span>
+          <span class="price-value">от 200 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Диагностика двигателя">Диагностика двигателя</span>
+          <span class="price-value">от 40 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Замена сцепления">Замена сцепления</span>
+          <span class="price-value">от 100 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Ремонт сцепления">Ремонт сцепления</span>
+          <span class="price-value">от 80 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Плановое ТО">Плановое ТО</span>
+          <span class="price-value">от 70 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Замена фильтров">Замена фильтров</span>
+          <span class="price-value">от 20 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Замена тормозных дисков">Замена тормозных дисков</span>
+          <span class="price-value">от 40 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Замена тормозных колодок">Замена тормозных колодок</span>
+          <span class="price-value">от 25 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Заправка кондиционера">Заправка кондиционера</span>
+          <span class="price-value">от 40 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Диагностика кондиционера">Диагностика кондиционера</span>
+          <span class="price-value">от 25 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Ремонт кондиционера">Ремонт кондиционера</span>
+          <span class="price-value">от 60 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Чистка кондиционера">Чистка кондиционера</span>
+          <span class="price-value">от 35 BYN</span>
+        </div>
+
+        <div class="price-category">Шиномонтаж</div>
+
+        <div class="price-item">
+          <span class="price-name" data-service="Шиномонтаж R13–R15 (легковые)">Шиномонтаж R13–R15 (легковые)</span>
+          <span class="price-value">от 60 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Шиномонтаж R16–R18 (легковые)">Шиномонтаж R16–R18 (легковые)</span>
+          <span class="price-value">от 80 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Шиномонтаж (джипы, кроссоверы, микроавтобусы)">Шиномонтаж (джипы, кроссоверы, микроавтобусы)</span>
+          <span class="price-value">от 100 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Балансировка колеса">Балансировка колеса</span>
+          <span class="price-value">от 10 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Ремонт прокола">Ремонт прокола</span>
+          <span class="price-value">от 15 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Ремонт шин и камер">Ремонт шин и камер</span>
+          <span class="price-value">от 20 BYN</span>
+        </div>
+        <div class="price-item">
+          <span class="price-name" data-service="Подкачка шин">Подкачка шин</span>
+          <span class="price-value">от 5 BYN</span>
+        </div>
+      </div>
+
+      <div class="price-note">* Точную стоимость уточняйте по телефону +375 29 760 0536</div>
+
+      <div id="promo">
+        <div class="block-text"><b>Только сейчас при заказе услуги ШИНОМОНТАЖ:</b></div>
+        <div class="block-text">
+          - для постоянных клиентов - <b>скидка 5%;</b><br>
+          - для остальных клиентов - <b>«Компьютерная диагностика» бесплатно.</b>
+        </div>
+      </div>
+
+      <div class="break-block">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+
+      <div class="block-text text-h3" id="contact">
+        <b>СВЯЗЬ С НАМИ</b>
+      </div>
+
+      <a class="link-block" href="tel:+375297600536">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <div class="link-body">
+          <div class="link-title">+375 29 760 0536</div>
+          <div class="link-subtitle">позвонить нам</div>
+        </div>
+      </a>
+
+      <a class="link-block"
+         href="https://forms.gle/tBjTkbQcFdPEk55e7"
+         target="_blank" rel="noopener">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="link-body">
+          <div class="link-title">ЗАПИШИСЬ ON-LINE</div>
+          <div class="link-subtitle">можно записаться он-лайн</div>
+        </div>
+      </a>
+
+      <a class="link-block brand brand-telegram"
+         href="https://t.me/MariaMogilatava" target="_blank" rel="noopener">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13"/>
+            <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+          </svg>
+        </div>
+        <div class="link-body">
+          <div class="link-title">Написать нам в телеграмм</div>
+        </div>
+      </a>
+
+      <a class="link-block brand brand-viber"
+         href="viber://chat?number=%2B375297600536">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </div>
+        <div class="link-body">
+          <div class="link-title">Написать нам в Viber</div>
+        </div>
+      </a>
+
+      <a class="link-block brand brand-instagram"
+         href="https://instagram.com/mariamogilatova/" target="_blank" rel="noopener">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </div>
+        <div class="link-body">
+          <div class="link-title">Мы в INSTAGRAM</div>
+        </div>
+      </a>
+
+      <a class="link-block brand brand-tiktok"
+         href="https://www.tiktok.com/@marryauto" target="_blank" rel="noopener">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+          </svg>
+        </div>
+        <div class="link-body">
+          <div class="link-title">Мы в TikTok</div>
+        </div>
+      </a>
+
+      <div class="break-block">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+
+      <div class="block-text text-h3" id="schedule">
+        <b>Режим работы:</b>
+      </div>
+
+      <div class="media-block media-schedule">
+        <ul>
+          <li><span class="media-title">ПОН - ПЯТ</span><span class="media-text">09:00 - 18:00</span></li>
+          <li><span class="media-title">СУБ - ВСК</span><span class="media-text">выходной</span></li>
+        </ul>
+      </div>
+
+      <div class="break-block">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+
+      <div class="block-text text-h3" id="location">
+        <b>КАК ДОБРАТЬСЯ</b>
+      </div>
+
+      <div class="yandex-map-wrapper">
+        <iframe
+          src="https://yandex.ru/map-widget/v1/?um=constructor%3A94490ecab2a8b2f94127d2cf45e7e997e22eb31cffabeb92d94b554a0a584f82&source=constructor"
+          width="100%"
+          height="350"
+          frameborder="0"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <a class="link-block"
+         href="https://yandex.by/maps/?ll=27.744288%2C53.940054&mode=routes&rtext=~53.940096%2C27.744380&rtt=auto&ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D142430240758&z=16"
+         target="_blank" rel="noopener">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div class="link-body">
+          <div class="link-title">ПРОЛОЖИТЬ МАРШРУТ</div>
+          <div class="link-subtitle">Минск, п-к Сухорукие, Базовская улица, 1А/4</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ===== НАВИГАЦИЯ =====
+      var navLinks = document.querySelectorAll('.sticky-nav a');
+      var navHeight = 60;
+
+      var navIds = [];
+      for (var i = 0; i < navLinks.length; i++) {
+        var href = navLinks[i].getAttribute('href');
+        if (href && href.charAt(0) === '#') navIds.push(href.substring(1));
+      }
+
+      var observedElements = [];
+      for (var j = 0; j < navIds.length; j++) {
+        var el = document.getElementById(navIds[j]);
+        if (el) observedElements.push(el);
+      }
+
+      function setActive(id) {
+        for (var k = 0; k < navLinks.length; k++) {
+          navLinks[k].classList.remove('active');
+          if (navLinks[k].getAttribute('href') === '#' + id) navLinks[k].classList.add('active');
+        }
+      }
+
+      if (navLinks.length) navLinks[0].classList.add('active');
+
+      function scrollToId(id) {
+        var target = document.getElementById(id);
+        if (!target) return;
+        var rect = target.getBoundingClientRect();
+        var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        var top = rect.top + scrollTop - navHeight - 16;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        setActive(id);
+      }
+
+      for (var n = 0; n < navLinks.length; n++) {
+        (function (link) {
+          link.addEventListener('click', function (e) {
+            var href = this.getAttribute('href');
+            if (!href || href.charAt(0) !== '#') return;
+            e.preventDefault();
+            scrollToId(href.substring(1));
+          });
+        })(navLinks[n]);
+      }
+
+      if ('IntersectionObserver' in window && observedElements.length) {
+        var observer = new IntersectionObserver(function (entries) {
+          var bestEntry = null;
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              if (!bestEntry || entry.boundingClientRect.top < bestEntry.boundingClientRect.top) bestEntry = entry;
+            }
+          });
+          if (bestEntry) setActive(bestEntry.target.id);
+        }, { root: null, rootMargin: '-60px 0px -55% 0px', threshold: 0 });
+        observedElements.forEach(function (element) { observer.observe(element); });
+      }
+
+      window.addEventListener('load', function () {
+        if (typeof iFrameResize === 'function') {
+          var elf = document.getElementById('elfReviews');
+          if (elf && !elf.dataset.resized) {
+            try { iFrameResize({ log: false, checkOrigin: false }, elf); elf.dataset.resized = '1'; } catch (e) {}
+          }
+        }
+      });
+
+      // ============================================================
+      // ПРИВЯЗКА ЦЕН К GOOGLE ТАБЛИЦЕ (с актуальными прокси)
+      // ============================================================
+      var CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS_pgHj6yhoo40srzXAEfI4--_ITOX-BqSdlp7K_vNAkzuWyDNibWTP5_90ceGLFW1r3iRXIxaFN0Gh/pub?gid=0&single=true&output=csv';
+
+      function normalize(str) {
+        if (!str) return '';
+        var s = String(str).toLowerCase();
+        s = s.replace(/ё/g, 'е').replace(/кроссоверов/g, 'кроссоверы');
+        return s.replace(/[^a-zа-я0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
+      function parseCSV(text) {
+        text = text.replace(/^\uFEFF/, '');
+        var rows = [], row = [], field = '', inQuotes = false, i = 0, len = text.length;
+        while (i < len) {
+          var ch = text[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (i + 1 < len && text[i + 1] === '"') { field += '"'; i += 2; continue; }
+              inQuotes = false; i++; continue;
+            } else { field += ch; i++; continue; }
+          } else {
+            if (ch === '"') { inQuotes = true; i++; continue; }
+            else if (ch === ',') { row.push(field); field = ''; i++; continue; }
+            else if (ch === '\n' || ch === '\r') {
+              if (field !== '' || row.length > 0) { row.push(field); rows.push(row); row = []; field = ''; }
+              i++; if (ch === '\r' && i < len && text[i] === '\n') i++;
+              continue;
+            } else { field += ch; i++; continue; }
+          }
+        }
+        if (field !== '' || row.length > 0) { row.push(field); rows.push(row); }
+        return rows;
+      }
+
+      function isValidCSV(text) {
+        if (!text || text.length < 20) return false;
+        var t = text.trim().toLowerCase();
+        if (t.indexOf('<!doctype') === 0 || t.indexOf('<html') === 0) return false;
+        return text.indexOf(',') !== -1 && text.indexOf('\n') !== -1;
+      }
+
+      function fetchWithTimeout(url, options, timeoutMs) {
+        return new Promise(function (resolve, reject) {
+          var timer = setTimeout(function () { reject(new Error('Таймаут ' + timeoutMs + ' мс')); }, timeoutMs);
+          fetch(url, Object.assign({ cache: 'no-store' }, options || {}))
+            .then(function (res) {
+              clearTimeout(timer);
+              if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + res.statusText);
+              resolve(res);
+            })
+            .catch(function (err) { clearTimeout(timer); reject(err); });
+        });
+      }
+
+      function fetchCSV(url) {
+        var busted = url + (url.indexOf('?') === -1 ? '?' : '&') + 't=' + Date.now();
+        var attempts = [
+          { name: 'прямой fetch', fn: function () { return fetchWithTimeout(busted, {}, 10000).then(function (r) { return r.text(); }); } },
+          { name: 'proxy.cors.dev', fn: function () { return fetchWithTimeout('https://proxy.cors.dev/' + busted, {}, 10000).then(function (r) { return r.text(); }); } },
+          { name: 'api.cors.lol', fn: function () { return fetchWithTimeout('https://api.cors.lol/?url=' + encodeURIComponent(busted), {}, 10000).then(function (r) { return r.text(); }); } },
+          { name: 'thingproxy', fn: function () { return fetchWithTimeout('https://thingproxy.freeboard.io/fetch/' + busted, {}, 10000).then(function (r) { return r.text(); }); } },
+          { name: 'allorigins (/get)', fn: function () { return fetchWithTimeout('https://api.allorigins.win/get?url=' + encodeURIComponent(busted), {}, 10000).then(function (r) { return r.json(); }).then(function (json) { if (!json || typeof json.contents !== 'string') throw new Error('пустой contents'); return json.contents; }); } },
+          { name: 'corsproxy.io', fn: function () { return fetchWithTimeout('https://corsproxy.io/?' + encodeURIComponent(busted), {}, 10000).then(function (r) { return r.text(); }); } }
+        ];
+
+        var idx = 0;
+        function next() {
+          if (idx >= attempts.length) return Promise.reject(new Error('Все способы загрузки CSV не удались'));
+          var a = attempts[idx++];
+          console.log('[Прайс] Пробуем:', a.name, '...');
+          return a.fn()
+            .then(function (text) {
+              if (!isValidCSV(text)) throw new Error('Ответ не похож на CSV');
+              console.log('[Прайс] Успешно через:', a.name);
+              return text;
+            })
+            .catch(function (err) {
+              console.warn('[Прайс] Не сработало (' + a.name + '):', err.message);
+              return next();
+            });
+        }
+        return next();
+      }
+
+      function applyPrices() {
+        fetchCSV(CSV_URL)
+          .then(function (csvText) {
+            console.log('[Прайс] CSV получен, длина:', csvText.length);
+            var rows = parseCSV(csvText);
+            console.log('[Прайс] Разобрано строк CSV:', rows.length);
+            if (rows.length < 2) { console.warn('[Прайс] В CSV меньше 2 строк'); return; }
+
+            var priceMap = new Map();
+            document.querySelectorAll('.price-item').forEach(function (item) {
+              var nameEl = item.querySelector('[data-service]');
+              if (!nameEl) return;
+              var normName = normalize(nameEl.getAttribute('data-service'));
+              var valEl = item.querySelector('.price-value');
+              if (normName && valEl) priceMap.set(normName, valEl);
+            });
+
+            var updated = 0, notFound = 0;
+            for (var r = 1; r < rows.length; r++) {
+              var cols = rows[r];
+              if (!cols || cols.length < 3) continue;
+              var serviceName = (cols[1] || '').trim();
+              var priceFrom = (cols[2] || '').trim();
+              var currency = (cols[3] || 'BYN').trim();
+              if (!serviceName || !priceFrom) continue;
+
+              var normService = normalize(serviceName);
+              var target = priceMap.get(normService);
+              if (!target) {
+                for (var entry of priceMap.entries()) {
+                  if (entry[0].indexOf(normService) !== -1 || normService.indexOf(entry[0]) !== -1) {
+                    target = entry[1];
+                    break;
+                  }
+                }
+              }
+
+              if (target) {
+                var newText = 'от ' + priceFrom + ' ' + (currency || 'BYN');
+                if (target.textContent !== newText) {
+                  target.textContent = newText;
+                  updated++;
+                  console.log('[Прайс] Обновлено:', serviceName, '->', newText);
+                }
+              } else {
+                notFound++;
+                console.warn('[Прайс] Не найдено в HTML:', serviceName);
+              }
+            }
+            console.log('[Прайс] Итого обновлено цен:', updated, '| не найдено:', notFound);
+          })
+          .catch(function (err) { console.error('[Прайс] Ошибка:', err); });
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyPrices);
+      else applyPrices();
+    })();
+  </script>
+
+</body>
+</html>
