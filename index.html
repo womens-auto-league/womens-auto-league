@@ -21,17 +21,40 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.2.10/iframeResizer.min.js"></script>
 
   <style>
     :root {
-      --color-primary: #0e5f66;
-      --color-card: #eef9fd;
-      --color-link-bg: rgba(207, 247, 255, 0.70);
-      --color-page-bg: #a3e7e7;
-      --radius: 5px;
+      /* Основной — глубокий сине-бирюзовый */
+      --color-primary: #1e4e5f;
+      --color-primary-dark: #143b47;
+
+      /* Акцент — тёплый оранжевый (в тон кепке на логотипе) */
+      --color-accent: #f39c4a;
+
+      /* Фон — тёплый кремовый */
+      --color-bg: #f6f1eb;
+      --color-bg-2: #fdfaf6;
+
+      /* Карточки — чистый белый */
+      --color-card: #ffffff;
+
+      /* ВТОРОСТЕПЕННЫЙ — тёплый песочный, сочетается с кремовым фоном */
+      --color-soft: #f0e6d8;
+      --color-link-bg: #f0e6d8;
+      --color-link-bg-hover: #e8dbc7;
+
+      --color-border: rgba(30, 78, 95, 0.12);
+
+      /* Навигация */
+      --color-nav-bg: #1e4e5f;
+      --color-nav-text: #ffffff;
+      --color-nav-active-bg: #ffffff;
+      --color-nav-active-text: #1e4e5f;
+
+      --radius: 12px;
 
       --font-body: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-heading: 'Montserrat', 'Lato', sans-serif;
@@ -45,13 +68,13 @@
       --nav-height: 48px;
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 600px) {
       :root {
         --fs-body: 14px;
         --fs-link-title: 15px;
         --fs-link-subtitle: 12px;
         --fs-heading-h3: 19px;
-        --nav-height: 42px;
+        --nav-height: 96px;
       }
     }
 
@@ -68,7 +91,7 @@
       font-family: var(--font-body);
       font-size: var(--fs-body);
       color: var(--color-primary);
-      background-color: var(--color-page-bg);
+      background-color: var(--color-bg);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -79,30 +102,23 @@
     ul { list-style: none; }
     img { max-width: 100%; height: auto; display: block; }
 
-    /* ФОН + ОБЛАКА */
+    /* ============================================================
+       МЯГКИЙ ФОН (без зависимости от внешних картинок)
+       ============================================================ */
     .theme-bg {
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
       z-index: -2;
-      background-color: var(--color-page-bg);
-      background-image: url('https://taplink.st/s/i/themes/1302371.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
+      background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-2) 60%);
     }
 
-    .theme-clouds-dark {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      min-width: 640px;
-      z-index: -1;
-      background-image: url('https://taplink.st/p/9/d/6/0/35470790.svg');
-      background-repeat: no-repeat;
-      background-size: 100%;
-      background-position: 50% 0%;
-      mix-blend-mode: overlay;
+    .theme-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 0%, rgba(243, 156, 74, 0.08), transparent 55%),
+                  radial-gradient(circle at 90% 10%, rgba(30, 78, 95, 0.06), transparent 50%);
       pointer-events: none;
     }
 
@@ -120,46 +136,255 @@
       padding: 0 16px 40px;
     }
 
-    /* ЛОГОТИП */
-    .block-avatar {
+    /* ============================================================
+       ПЕРВЫЙ ЭКРАН
+       ============================================================ */
+    .hero {
       text-align: center;
-      padding: 20px 0 8px;
+      padding: 24px 0 8px;
     }
-    .block-avatar img {
-      width: 200px;
-      height: auto;
+
+    .hero-logo {
       display: inline-block;
-      margin: 0 auto;
+      margin: 0 auto 8px;
+    }
+
+    /* БЕЗ белой рамки и без белого фона — просто картинка с лёгкой тенью */
+    .hero-logo img {
+      width: 190px;
+      height: auto;
+      display: block;
+      border-radius: 12px;
       background: transparent;
-      border-radius: 0;
+      padding: 0;
+      box-shadow: 0 8px 24px rgba(30, 78, 95, 0.16);
     }
 
-    .block-text {
-      text-align: center;
-      font-size: var(--fs-body);
-      color: var(--color-primary);
-      padding: 10px 4px;
-      line-height: 1.5;
-    }
-
-    .block-text.text-h3 {
+    .hero-title {
       font-family: var(--font-heading);
-      font-size: var(--fs-heading-h3);
-      font-weight: 700;
+      font-size: 26px;
+      font-weight: 800;
       text-transform: uppercase;
-      line-height: 1.3;
+      letter-spacing: 0.4px;
+      line-height: 1.2;
+      color: var(--color-primary);
+      margin-top: 10px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
       letter-spacing: 0.3px;
       color: var(--color-primary);
-      padding: 14px 4px;
+      opacity: 0.85;
+      margin-top: 6px;
     }
 
-    .block-text.block-bio {
+    .hero-bio {
       font-size: var(--fs-body);
-      padding-bottom: 16px;
+      color: var(--color-primary);
+      opacity: 0.9;
+      margin: 14px auto 0;
+      max-width: 520px;
+      line-height: 1.55;
       white-space: pre-line;
     }
 
-    .block-text b { font-weight: 700; }
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px auto 0;
+      padding: 9px 18px;
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--color-primary);
+      box-shadow: 0 6px 18px rgba(30, 78, 95, 0.10);
+      transition: transform .15s, box-shadow .2s;
+    }
+
+    .trust-badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(30, 78, 95, 0.16);
+    }
+
+    .trust-badge .stars {
+      color: #f5a623;
+      letter-spacing: 1px;
+      font-size: 14px;
+    }
+
+    .trust-badge .rating-num { font-size: 16px; }
+
+    .trust-badge .rating-note {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .hero-cta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 18px 0 6px;
+    }
+
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 14px;
+      border-radius: 12px;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+      text-align: center;
+      transition: transform .1s, box-shadow .2s, background-color .2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .cta:active { transform: scale(0.98); }
+
+    .cta svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .cta-primary {
+      background-color: var(--color-primary);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(30, 78, 95, 0.28);
+    }
+
+    .cta-primary:hover {
+      background-color: var(--color-primary-dark);
+      box-shadow: 0 8px 22px rgba(30, 78, 95, 0.38);
+    }
+
+    .cta-secondary {
+      background-color: #ffffff;
+      color: var(--color-primary);
+      border: 2px solid var(--color-primary);
+    }
+
+    .cta-secondary:hover { background-color: var(--color-soft); }
+
+    @media (max-width: 480px) {
+      .hero-logo img { width: 150px; }
+      .hero-title { font-size: 21px; }
+      .hero-cta { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       ЛИПКАЯ НАВИГАЦИЯ
+       ============================================================ */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--color-nav-bg);
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      margin-top: 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 16px rgba(30, 78, 95, 0.22);
+    }
+
+    .sticky-nav ul {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      padding: 0;
+      margin: 0;
+      width: 100%;
+    }
+
+    .sticky-nav li { display: block; }
+
+    .sticky-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 46px;
+      padding: 8px 4px;
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-nav-text);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      text-align: center;
+      line-height: 1.15;
+      transition: background-color .2s, color .2s;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .sticky-nav a:hover { background-color: rgba(255, 255, 255, 0.14); }
+
+    .sticky-nav a.active {
+      background-color: var(--color-nav-active-bg);
+      color: var(--color-nav-active-text);
+      font-weight: 800;
+    }
+
+    /* На телефонах — 2 ряда по 4 пункта */
+    @media (max-width: 600px) {
+      .sticky-nav ul { grid-template-columns: repeat(4, 1fr); }
+      .sticky-nav a {
+        min-height: 38px;
+        padding: 6px 2px;
+        font-size: 9.5px;
+      }
+    }
+
+    [id] { scroll-margin-top: calc(var(--nav-height) + 16px); }
+
+    /* ============================================================
+       ЗАГОЛОВКИ РАЗДЕЛОВ
+       ============================================================ */
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.25;
+      color: var(--color-primary);
+      text-align: center;
+      padding: 12px 4px 6px;
+      margin: 22px 0 8px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 64px;
+      height: 4px;
+      background: var(--color-accent);
+      border-radius: 2px;
+      margin: 8px auto 0;
+    }
+
+    @media (max-width: 600px) {
+      .section-title { font-size: 19px; margin: 18px 0 6px; }
+      .section-title::after { width: 52px; height: 3px; }
+    }
 
     .subheading {
       font-family: var(--font-heading);
@@ -172,73 +397,9 @@
       padding: 12px 4px 4px;
     }
 
-    /* ЛИПКАЯ НАВИГАЦИЯ */
-    .sticky-nav {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background-color: #ffffff;
-      box-shadow: 0 2px 12px rgba(14, 95, 102, 0.14);
-      margin-left: calc(50% - 50vw);
-      margin-right: calc(50% - 50vw);
-      margin-top: 8px;
-      margin-bottom: 20px;
-      overflow-x: auto;
-      overflow-y: hidden;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      white-space: nowrap;
-    }
-
-    .sticky-nav::-webkit-scrollbar { display: none; }
-
-    .sticky-nav ul {
-      display: flex;
-      padding: 0;
-      margin: 0;
-      min-width: 100%;
-    }
-
-    .sticky-nav li { flex: 1 0 auto; }
-
-    .sticky-nav a {
-      display: block;
-      padding: 12px 14px;
-      font-family: var(--font-heading);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--color-primary);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      text-align: center;
-      border-bottom: 3px solid transparent;
-      transition: background-color .2s, border-color .2s, color .2s;
-      white-space: nowrap;
-    }
-
-    .sticky-nav a:hover {
-      background-color: var(--color-card);
-      border-bottom-color: var(--color-primary);
-    }
-
-    .sticky-nav a.active {
-      background-color: var(--color-card);
-      border-bottom-color: var(--color-primary);
-      font-weight: 700;
-    }
-
-    @media (max-width: 768px) {
-      .sticky-nav a { padding: 11px 14px; font-size: 11.5px; }
-    }
-
-    @media (max-width: 480px) {
-      .sticky-nav a { padding: 10px 12px; font-size: 11px; }
-    }
-
-    [id] { scroll-margin-top: calc(var(--nav-height) + 16px); }
-
-    /* БЛОК ССЫЛКИ */
+    /* ============================================================
+       БЛОКИ-ССЫЛКИ
+       ============================================================ */
     .link-block {
       display: flex;
       align-items: center;
@@ -247,13 +408,17 @@
       margin: 10px 0;
       background-color: var(--color-link-bg);
       border-radius: var(--radius);
-      border: 1px solid rgba(207, 247, 255, 0.9);
+      border: 1px solid var(--color-border);
       color: var(--color-primary);
-      transition: background-color .2s, transform .1s;
+      transition: background-color .2s, transform .1s, box-shadow .2s;
       cursor: pointer;
     }
 
-    .link-block:hover { background-color: rgba(207, 247, 255, 1); }
+    .link-block:hover {
+      background-color: var(--color-link-bg-hover);
+      box-shadow: 0 4px 14px rgba(30, 78, 95, 0.10);
+    }
+
     .link-block:active { transform: scale(0.99); }
 
     .link-block .link-icon {
@@ -277,7 +442,7 @@
     .link-block .link-title {
       font-family: var(--font-heading);
       font-size: var(--fs-link-title);
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       line-height: 1.2;
       color: var(--color-primary);
@@ -291,16 +456,13 @@
       font-weight: 400;
       line-height: 1.3;
       color: var(--color-primary);
+      opacity: 0.8;
       margin-top: 3px;
       text-transform: none;
     }
 
     /* БРЕНДОВЫЕ КНОПКИ СОЦСЕТЕЙ */
-    .link-block.brand {
-      color: #ffffff;
-      border-color: transparent;
-    }
-
+    .link-block.brand { color: #ffffff; border-color: transparent; }
     .link-block.brand .link-icon { color: #ffffff; }
     .link-block.brand .link-title { color: #ffffff; }
     .link-block.brand .link-subtitle { color: rgba(255, 255, 255, 0.88); }
@@ -321,37 +483,22 @@
     .link-block.brand-tiktok { background-color: #000000; }
     .link-block.brand-tiktok:hover { background-color: #222222; }
 
-    .break-block {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 0;
-      color: var(--color-primary);
-      opacity: 0.55;
-    }
-
-    .break-block svg {
-      width: 22px; height: 22px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    /* МЕДИА-БЛОК */
+    /* ============================================================
+       МЕДИА-БЛОК
+       ============================================================ */
     .media-block {
       background-color: var(--color-card);
       border-radius: var(--radius);
       padding: 6px 16px;
       margin: 10px 0;
+      box-shadow: 0 2px 10px rgba(30, 78, 95, 0.06);
     }
 
     .media-block li {
       display: flex;
       align-items: flex-start;
       padding: 12px 0;
-      border-bottom: 1px solid rgba(14, 95, 102, 0.10);
+      border-bottom: 1px solid var(--color-border);
     }
 
     .media-block li:last-child { border-bottom: none; }
@@ -364,14 +511,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--color-primary);
+      color: var(--color-accent);
     }
 
-    .media-block .media-icon svg {
-      width: 20px; height: 20px;
-      fill: currentColor;
-      stroke: none;
-    }
+    .media-block .media-icon svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
 
     .media-block .media-body { flex: 1 1 auto; min-width: 0; }
 
@@ -392,42 +535,35 @@
       margin-top: 3px;
     }
 
-    .media-block.media-schedule li {
-      justify-content: space-between;
-      padding: 8px 0;
-    }
+    .media-block.media-schedule li { justify-content: space-between; padding: 8px 0; }
 
     .media-block.media-schedule .media-title,
-    .media-block.media-schedule .media-text {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 600;
-    }
+    .media-block.media-schedule .media-text { margin: 0; font-size: 14px; font-weight: 600; }
 
-    .media-block.media-schedule .media-text {
-      font-weight: 400;
-      opacity: 1;
-    }
+    .media-block.media-schedule .media-text { font-weight: 400; opacity: 1; }
 
-    /* ПРАЙС-ТАБЛИЦА */
+    /* ============================================================
+       ПРАЙС
+       ============================================================ */
     .price-section {
       background-color: var(--color-card);
       border-radius: var(--radius);
       padding: 18px 18px 10px;
       margin: 10px 0;
+      box-shadow: 0 2px 10px rgba(30, 78, 95, 0.06);
     }
 
     .price-category {
       font-family: var(--font-heading);
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--color-primary);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       margin-top: 18px;
       margin-bottom: 8px;
       padding-bottom: 8px;
-      border-bottom: 2px solid rgba(14, 95, 102, 0.18);
+      border-bottom: 2px solid var(--color-border);
     }
 
     .price-category:first-child { margin-top: 0; }
@@ -438,7 +574,7 @@
       align-items: baseline;
       gap: 12px;
       padding: 9px 0;
-      border-bottom: 1px solid rgba(14, 95, 102, 0.08);
+      border-bottom: 1px solid rgba(30, 78, 95, 0.08);
     }
 
     .price-item:last-child { border-bottom: none; }
@@ -469,7 +605,43 @@
       padding: 6px 0 8px;
     }
 
-    /* HTML-БЛОК (iframe) */
+    /* ============================================================
+       АКЦИЯ
+       ============================================================ */
+    .promo-card {
+      background: linear-gradient(135deg, #ffffff 0%, var(--color-soft) 100%);
+      border: 2px solid var(--color-accent);
+      border-radius: var(--radius);
+      padding: 20px 18px 16px;
+      margin: 10px 0;
+      box-shadow: 0 6px 20px rgba(243, 156, 74, 0.18);
+      text-align: center;
+    }
+
+    .promo-card .promo-title {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .promo-card .promo-list {
+      text-align: left;
+      display: inline-block;
+      margin: 0 auto 14px;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .promo-card .promo-list li { margin-bottom: 4px; }
+
+    /* ============================================================
+       HTML-БЛОК (iframe)
+       ============================================================ */
     .html-block {
       margin: 10px 0;
       border-radius: var(--radius);
@@ -477,18 +649,9 @@
       background-color: transparent;
     }
 
-    .html-block iframe {
-      display: block;
-      width: 100%;
-      border: none;
-    }
+    .html-block iframe { display: block; width: 100%; border: none; }
 
-    #elfReviews {
-      display: block;
-      width: 100%;
-      border: none;
-      min-height: 300px;
-    }
+    #elfReviews { display: block; width: 100%; border: none; min-height: 300px; }
 
     .yandex-reviews-wrapper {
       position: relative;
@@ -524,13 +687,13 @@
       white-space: nowrap;
     }
 
-    /* КАРТА ЯНДЕКС */
+    /* КАРТА */
     .yandex-map-wrapper {
       width: 100%;
       border-radius: var(--radius);
       overflow: hidden;
       background-color: var(--color-card);
-      box-shadow: 0 2px 10px rgba(14, 95, 102, 0.08);
+      box-shadow: 0 2px 10px rgba(30, 78, 95, 0.08);
     }
 
     .yandex-map-wrapper iframe {
@@ -540,8 +703,55 @@
       border: none;
     }
 
+    /* ============================================================
+       ЛИПКАЯ ПАНЕЛЬ CTA НА ТЕЛЕФОНЕ
+       ============================================================ */
+    .mobile-cta {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 1100;
+      background: #ffffff;
+      border-top: 1px solid var(--color-border);
+      padding: 8px 10px;
+      gap: 8px;
+      box-shadow: 0 -6px 20px rgba(30, 78, 95, 0.16);
+    }
+
+    .mobile-cta a {
+      flex: 1 1 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 6px;
+      border-radius: 10px;
+      font-family: var(--font-heading);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      text-align: center;
+    }
+
+    .mobile-cta a svg {
+      width: 16px; height: 16px;
+      stroke: currentColor;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .mobile-cta .mcall { background: var(--color-primary); color: #ffffff; }
+
+    .mobile-cta .mbook {
+      background: var(--color-link-bg);
+      color: var(--color-primary);
+      border: 1px solid var(--color-border);
+    }
+
     @media (max-width: 600px) {
-      .yandex-map-wrapper iframe { height: 300px; }
+      .mobile-cta { display: flex; }
+      body { padding-bottom: 68px; }
     }
 
     @media (max-width: 600px) {
@@ -551,36 +761,63 @@
       .media-block { padding: 4px 12px; }
       .yandex-reviews-wrapper { height: 380px; }
       .price-section { padding: 14px 14px 8px; }
+      .yandex-map-wrapper iframe { height: 300px; }
+      .promo-card { padding: 16px 14px 12px; }
     }
   </style>
 </head>
 <body>
 
   <div class="theme-bg"></div>
-  <div class="theme-clouds-dark"></div>
 
   <div class="main">
     <div class="content">
 
       <div id="top"></div>
 
-      <!-- ЛОГОТИП -->
-      <div class="block-avatar">
-        <img src="logo.png"
-             onerror="this.onerror=null;this.src='https://taplink.st/a/2/e/9/0/be04a4.png?1';"
-             alt="Женская авто Лига">
-      </div>
+      <!-- ПЕРВЫЙ ЭКРАН -->
+      <section class="hero">
+        <div class="hero-logo">
+          <img src="logo.png"
+               onerror="this.onerror=null;this.src='https://taplink.st/a/2/e/9/0/be04a4.png?1';"
+               alt="Женская авто Лига — AUTO LEAGUE">
+        </div>
 
-      <div class="block-text text-h3">
-        <b>Женская авто Лига</b>
-      </div>
+        <h1 class="hero-title">Женская авто Лига</h1>
+        <div class="hero-subtitle">Автосервис и шиномонтаж в Минске</div>
 
-      <div class="block-text block-bio">
-        Мы — команда профессионалов в мире автосервиса.
-        Страсть к спорту и мастерство автомеханика — основа нашей работы.
-        С нами ваш автомобиль всегда будет в надежных руках!
-      </div>
+        <div class="hero-bio">
+          Ваш автомобиль — в надёжных руках.
+          Объясняем всё простыми словами, честно называем стоимость
+          и делаем работу на совесть — без лишних хлопот.
+        </div>
 
+        <a class="trust-badge"
+           href="https://yandex.by/maps/org/women_s_auto_league/142430240758/"
+           target="_blank" rel="noopener">
+          <span class="stars">★★★★★</span>
+          <span class="rating-num">4.9</span>
+          <span class="rating-note">на Яндекс Картах</span>
+        </a>
+
+        <div class="hero-cta">
+          <a class="cta cta-primary" href="tel:+375297600536">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Позвонить
+          </a>
+          <a class="cta cta-secondary" href="#contact">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Записаться
+          </a>
+        </div>
+      </section>
+
+      <!-- ЛИПКАЯ НАВИГАЦИЯ -->
       <nav class="sticky-nav" id="stickyNav" aria-label="Навигация по странице">
         <ul>
           <li><a href="#top" class="active">В начало</a></li>
@@ -594,25 +831,8 @@
         </ul>
       </nav>
 
-      <a class="link-block" href="tel:+375297600536">
-        <div class="link-icon">
-          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-        </div>
-        <div class="link-body">
-          <div class="link-title">+375 29 760 0536</div>
-          <div class="link-subtitle">запись по телефону</div>
-        </div>
-      </a>
-
-      <div class="break-block">
-        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-      </div>
-
-      <div class="block-text text-h3" id="reviews">
-        <b>ОТЗЫВЫ О НАС</b>
-      </div>
+      <!-- ОТЗЫВЫ -->
+      <h2 class="section-title" id="reviews">Отзывы о нас</h2>
 
       <div class="html-block">
         <iframe id="elfReviews"
@@ -634,13 +854,8 @@
         </div>
       </div>
 
-      <div class="break-block">
-        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-      </div>
-
-      <div class="block-text text-h3" id="services">
-        <b>УСЛУГИ</b>
-      </div>
+      <!-- УСЛУГИ -->
+      <h2 class="section-title" id="services">Услуги</h2>
 
       <div class="subheading">Услуги СТО</div>
 
@@ -724,13 +939,8 @@
         </div>
       </a>
 
-      <div class="break-block">
-        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-      </div>
-
-      <div class="block-text text-h3" id="price">
-        <b>ПРАЙС</b>
-      </div>
+      <!-- ПРАЙС -->
+      <h2 class="section-title" id="price">Прайс</h2>
 
       <div class="price-section">
         <div class="price-category">Услуги СТО</div>
@@ -850,33 +1060,29 @@
 
       <div class="price-note">* Точную стоимость уточняйте по телефону +375 29 760 0536</div>
 
-      <div id="promo">
-        <div class="block-text"><b>Только сейчас при заказе услуги ШИНОМОНТАЖ:</b></div>
-        <div class="block-text">
-          - для постоянных клиентов - <b>скидка 5%;</b><br>
-          - для остальных клиентов - <b>«Компьютерная диагностика» бесплатно.</b>
-        </div>
-      </div>
+      <!-- АКЦИЯ -->
+      <h2 class="section-title" id="promo">Акция</h2>
 
-      <div class="break-block">
-        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-      </div>
-
-      <div class="block-text text-h3" id="contact">
-        <b>СВЯЗЬ С НАМИ</b>
-      </div>
-
-      <a class="link-block" href="tel:+375297600536">
-        <div class="link-icon">
+      <div class="promo-card">
+        <div class="promo-title">При заказе услуги «Шиномонтаж»</div>
+        <ul class="promo-list">
+          <li>— для постоянных клиентов <b>скидка 5%</b>;</li>
+          <li>— для остальных клиентов <b>«Компьютерная диагностика» бесплатно</b>.</li>
+        </ul>
+        <a class="cta cta-primary"
+           href="https://forms.gle/tBjTkbQcFdPEk55e7"
+           target="_blank" rel="noopener"
+           style="width:100%;">
           <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
           </svg>
-        </div>
-        <div class="link-body">
-          <div class="link-title">+375 29 760 0536</div>
-          <div class="link-subtitle">позвонить нам</div>
-        </div>
-      </a>
+          Записаться со скидкой
+        </a>
+      </div>
+
+      <!-- СВЯЗЬ С НАМИ -->
+      <h2 class="section-title" id="contact">Связь с нами</h2>
 
       <a class="link-block"
          href="https://forms.gle/tBjTkbQcFdPEk55e7"
@@ -888,8 +1094,20 @@
           </svg>
         </div>
         <div class="link-body">
-          <div class="link-title">ЗАПИШИСЬ ON-LINE</div>
-          <div class="link-subtitle">можно записаться он-лайн</div>
+          <div class="link-title">Записаться on-line</div>
+          <div class="link-subtitle">заполните форму — мы перезвоним</div>
+        </div>
+      </a>
+
+      <a class="link-block" href="tel:+375297600536">
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <div class="link-body">
+          <div class="link-title">+375 29 760 0536</div>
+          <div class="link-subtitle">позвонить нам</div>
         </div>
       </a>
 
@@ -928,7 +1146,7 @@
           </svg>
         </div>
         <div class="link-body">
-          <div class="link-title">Мы в INSTAGRAM</div>
+          <div class="link-title">Мы в Instagram</div>
         </div>
       </a>
 
@@ -944,13 +1162,8 @@
         </div>
       </a>
 
-      <div class="break-block">
-        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-      </div>
-
-      <div class="block-text text-h3" id="schedule">
-        <b>Режим работы:</b>
-      </div>
+      <!-- РЕЖИМ РАБОТЫ -->
+      <h2 class="section-title" id="schedule">Режим работы</h2>
 
       <div class="media-block media-schedule">
         <ul>
@@ -959,13 +1172,8 @@
         </ul>
       </div>
 
-      <div class="break-block">
-        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-      </div>
-
-      <div class="block-text text-h3" id="location">
-        <b>КАК ДОБРАТЬСЯ</b>
-      </div>
+      <!-- КАК ДОБРАТЬСЯ -->
+      <h2 class="section-title" id="location">Как добраться</h2>
 
       <div class="yandex-map-wrapper">
         <iframe
@@ -988,7 +1196,7 @@
           </svg>
         </div>
         <div class="link-body">
-          <div class="link-title">ПРОЛОЖИТЬ МАРШРУТ</div>
+          <div class="link-title">Проложить маршрут</div>
           <div class="link-subtitle">Минск, п-к Сухорукие, Базовская улица, 1А/4</div>
         </div>
       </a>
@@ -996,13 +1204,41 @@
     </div>
   </div>
 
+  <!-- ЛИПКАЯ ПАНЕЛЬ CTA ДЛЯ ТЕЛЕФОНА -->
+  <div class="mobile-cta">
+    <a class="mcall" href="tel:+375297600536">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      Позвонить
+    </a>
+    <a class="mbook" href="#contact">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      Записаться
+    </a>
+  </div>
+
   <script>
     (function () {
       'use strict';
 
-      // ===== НАВИГАЦИЯ =====
       var navLinks = document.querySelectorAll('.sticky-nav a');
-      var navHeight = 60;
+      var stickyNav = document.querySelector('.sticky-nav');
+
+      function getNavHeight() {
+        return stickyNav ? stickyNav.offsetHeight : 60;
+      }
+
+      function updateNavHeightVar() {
+        document.documentElement.style.setProperty('--nav-height', getNavHeight() + 'px');
+      }
+
+      updateNavHeightVar();
+      window.addEventListener('load', updateNavHeightVar);
+      window.addEventListener('resize', updateNavHeightVar);
 
       var navIds = [];
       for (var i = 0; i < navLinks.length; i++) {
@@ -1030,7 +1266,7 @@
         if (!target) return;
         var rect = target.getBoundingClientRect();
         var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        var top = rect.top + scrollTop - navHeight - 16;
+        var top = rect.top + scrollTop - getNavHeight() - 16;
         window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
         setActive(id);
       }
@@ -1045,6 +1281,13 @@
           });
         })(navLinks[n]);
       }
+
+      document.querySelectorAll('a[href="#contact"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          scrollToId('contact');
+        });
+      });
 
       if ('IntersectionObserver' in window && observedElements.length) {
         var observer = new IntersectionObserver(function (entries) {
@@ -1069,7 +1312,7 @@
       });
 
       // ============================================================
-      // ПРИВЯЗКА ЦЕН К GOOGLE ТАБЛИЦЕ (с актуальными прокси)
+      // ПРИВЯЗКА ЦЕН К GOOGLE ТАБЛИЦЕ
       // ============================================================
       var CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS_pgHj6yhoo40srzXAEfI4--_ITOX-BqSdlp7K_vNAkzuWyDNibWTP5_90ceGLFW1r3iRXIxaFN0Gh/pub?gid=0&single=true&output=csv';
 
