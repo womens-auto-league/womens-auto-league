@@ -19,6 +19,42 @@
   <meta property="og:url" content="https://womens-auto-league.taplink.ws/">
   <meta property="og:site_name" content="womens-auto-league.taplink.ws">
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Женская авто Лига",
+    "alternateName": "Women's Auto League",
+    "url": "https://womens-auto-league.taplink.ws/",
+    "telephone": "+375297600536",
+    "priceRange": "BYN",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Базовская улица, 1А/4",
+      "addressLocality": "Минск",
+      "addressCountry": "BY"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+        "opens": "09:00",
+        "closes": "18:00"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "bestRating": "5"
+    },
+    "sameAs": [
+      "https://instagram.com/mariamogilatova/",
+      "https://www.tiktok.com/@marryauto",
+      "https://t.me/MariaMogilatava"
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -27,33 +63,20 @@
 
   <style>
     :root {
-      /* Основной — глубокий сине-бирюзовый */
       --color-primary: #1e4e5f;
       --color-primary-dark: #143b47;
-
-      /* Акцент — тёплый оранжевый (в тон кепке на логотипе) */
       --color-accent: #f39c4a;
-
-      /* Фон — тёплый кремовый */
       --color-bg: #f6f1eb;
       --color-bg-2: #fdfaf6;
-
-      /* Карточки — чистый белый */
       --color-card: #ffffff;
-
-      /* ВТОРОСТЕПЕННЫЙ — тёплый песочный, сочетается с кремовым фоном */
       --color-soft: #f0e6d8;
       --color-link-bg: #f0e6d8;
       --color-link-bg-hover: #e8dbc7;
-
       --color-border: rgba(30, 78, 95, 0.12);
-
-      /* Навигация */
       --color-nav-bg: #1e4e5f;
       --color-nav-text: #ffffff;
       --color-nav-active-bg: #ffffff;
       --color-nav-active-text: #1e4e5f;
-
       --radius: 12px;
 
       --font-body: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -102,9 +125,6 @@
     ul { list-style: none; }
     img { max-width: 100%; height: auto; display: block; }
 
-    /* ============================================================
-       МЯГКИЙ ФОН (без зависимости от внешних картинок)
-       ============================================================ */
     .theme-bg {
       position: fixed;
       top: 0; left: 0;
@@ -149,7 +169,6 @@
       margin: 0 auto 8px;
     }
 
-    /* БЕЗ белой рамки и без белого фона — просто картинка с лёгкой тенью */
     .hero-logo img {
       width: 190px;
       height: auto;
@@ -181,21 +200,54 @@
       margin-top: 6px;
     }
 
-    .hero-bio {
-      font-size: var(--fs-body);
+    /* Телефон + статус «открыто/закрыто» */
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-phone {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
       color: var(--color-primary);
       opacity: 0.9;
-      margin: 14px auto 0;
-      max-width: 520px;
-      line-height: 1.55;
-      white-space: pre-line;
+      white-space: nowrap;
     }
+
+    .hero-status::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .hero-status.is-closed::before { background: #ef4444; }
 
     .trust-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin: 16px auto 0;
+      margin: 14px auto 0;
       padding: 9px 18px;
       background: #ffffff;
       border: 1px solid var(--color-border);
@@ -232,7 +284,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin: 18px 0 6px;
+      margin: 16px 0 6px;
     }
 
     .cta {
@@ -283,10 +335,25 @@
 
     .cta-secondary:hover { background-color: var(--color-soft); }
 
-    @media (max-width: 480px) {
-      .hero-logo img { width: 150px; }
-      .hero-title { font-size: 21px; }
-      .hero-cta { grid-template-columns: 1fr; }
+    /* Компактная мобильная шапка — разделы видны сразу */
+    @media (max-width: 600px) {
+      .hero { padding: 10px 0 4px; }
+      .hero-logo { margin: 0 auto 4px; }
+      .hero-logo img { width: 104px; }
+      .hero-title { font-size: 18px; margin-top: 4px; }
+      .hero-subtitle { font-size: 12px; margin-top: 2px; }
+      .hero-meta { margin-top: 4px; gap: 6px; }
+      .hero-phone { font-size: 13px; }
+      .hero-status { font-size: 10px; gap: 4px; }
+      .hero-status::before { width: 6px; height: 6px; }
+      .trust-badge { margin-top: 6px; padding: 4px 10px; font-size: 11px; gap: 5px; }
+      .trust-badge .stars { font-size: 10px; letter-spacing: 0; }
+      .trust-badge .rating-num { font-size: 12px; }
+      .trust-badge .rating-note { font-size: 9px; }
+      .hero-cta { grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 2px; }
+      .cta { padding: 9px 6px; font-size: 11px; border-radius: 9px; letter-spacing: 0.2px; }
+      .cta svg { width: 14px; height: 14px; }
+      .sticky-nav { margin-top: 8px; margin-bottom: 14px; }
     }
 
     /* ============================================================
@@ -342,7 +409,6 @@
       font-weight: 800;
     }
 
-    /* На телефонах — 2 ряда по 4 пункта */
     @media (max-width: 600px) {
       .sticky-nav ul { grid-template-columns: repeat(4, 1fr); }
       .sticky-nav a {
@@ -461,7 +527,6 @@
       text-transform: none;
     }
 
-    /* БРЕНДОВЫЕ КНОПКИ СОЦСЕТЕЙ */
     .link-block.brand { color: #ffffff; border-color: transparent; }
     .link-block.brand .link-icon { color: #ffffff; }
     .link-block.brand .link-title { color: #ffffff; }
@@ -545,6 +610,28 @@
     /* ============================================================
        ПРАЙС
        ============================================================ */
+    .price-search-wrap {
+      margin: 0 0 10px;
+    }
+
+    .price-search {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border);
+      background: #ffffff;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--color-primary);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .price-search:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(30, 78, 95, 0.08);
+    }
+
     .price-section {
       background-color: var(--color-card);
       border-radius: var(--radius);
@@ -575,6 +662,7 @@
       gap: 12px;
       padding: 9px 0;
       border-bottom: 1px solid rgba(30, 78, 95, 0.08);
+      transition: background-color .3s;
     }
 
     .price-item:last-child { border-bottom: none; }
@@ -603,6 +691,16 @@
       opacity: 0.7;
       text-align: center;
       padding: 6px 0 8px;
+    }
+
+    /* Подсветка изменившейся цены */
+    @keyframes priceFlash {
+      0% { background-color: rgba(243, 156, 74, 0.35); }
+      100% { background-color: transparent; }
+    }
+
+    .price-item.price-flash {
+      animation: priceFlash 1.2s ease;
     }
 
     /* ============================================================
@@ -687,6 +785,32 @@
       white-space: nowrap;
     }
 
+    /* Кнопка «Оставить отзыв» */
+    .reviews-top {
+      text-align: center;
+      margin: 0 0 8px;
+    }
+
+    .review-leave {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      transition: background-color .2s, box-shadow .2s;
+    }
+
+    .review-leave:hover {
+      background: var(--color-soft);
+      box-shadow: 0 4px 12px rgba(30, 78, 95, 0.10);
+    }
+
     /* КАРТА */
     .yandex-map-wrapper {
       width: 100%;
@@ -702,6 +826,66 @@
       height: 350px;
       border: none;
     }
+
+    /* Адрес + копирование */
+    .address-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--color-card);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .address-row span {
+      flex: 1 1 auto;
+    }
+
+    .copy-btn {
+      background: var(--color-link-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-primary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color .2s;
+    }
+
+    .copy-btn:hover { background: var(--color-link-bg-hover); }
+
+    /* Кнопки карт */
+    .map-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+
+    .map-links a {
+      flex: 1 1 auto;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: var(--color-link-bg);
+      border: 1px solid var(--color-border);
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      transition: background-color .2s;
+    }
+
+    .map-links a:hover { background: var(--color-link-bg-hover); }
 
     /* ============================================================
        ЛИПКАЯ ПАНЕЛЬ CTA НА ТЕЛЕФОНЕ
@@ -749,9 +933,53 @@
       border: 1px solid var(--color-border);
     }
 
+    /* Кнопка «Наверх» */
+    .to-top {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 1050;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--color-primary);
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(30, 78, 95, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .2s, transform .2s;
+    }
+
+    .to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Футер */
+    .footer {
+      text-align: center;
+      padding: 18px 16px 26px;
+      font-size: 12px;
+      color: var(--color-primary);
+      opacity: 0.7;
+    }
+
+    .footer a {
+      color: var(--color-primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     @media (max-width: 600px) {
       .mobile-cta { display: flex; }
       body { padding-bottom: 68px; }
+      .to-top { bottom: 82px; right: 12px; width: 40px; height: 40px; font-size: 18px; }
     }
 
     @media (max-width: 600px) {
@@ -763,6 +991,7 @@
       .price-section { padding: 14px 14px 8px; }
       .yandex-map-wrapper iframe { height: 300px; }
       .promo-card { padding: 16px 14px 12px; }
+      .address-row { font-size: 12px; padding: 10px 12px; }
     }
   </style>
 </head>
@@ -786,19 +1015,10 @@
         <h1 class="hero-title">Женская авто Лига</h1>
         <div class="hero-subtitle">Автосервис и шиномонтаж в Минске</div>
 
-        <div class="hero-bio">
-          Ваш автомобиль — в надёжных руках.
-          Объясняем всё простыми словами, честно называем стоимость
-          и делаем работу на совесть — без лишних хлопот.
+        <div class="hero-meta">
+          <a class="hero-phone" href="tel:+375297600536">+375 29 760 0536</a>
+          <span class="hero-status" id="openStatus">Проверяем…</span>
         </div>
-
-        <a class="trust-badge"
-           href="https://yandex.by/maps/org/women_s_auto_league/142430240758/"
-           target="_blank" rel="noopener">
-          <span class="stars">★★★★★</span>
-          <span class="rating-num">4.9</span>
-          <span class="rating-note">на Яндекс Картах</span>
-        </a>
 
         <div class="hero-cta">
           <a class="cta cta-primary" href="tel:+375297600536">
@@ -815,6 +1035,14 @@
             Записаться
           </a>
         </div>
+
+        <a class="trust-badge"
+           href="https://yandex.by/maps/org/women_s_auto_league/142430240758/"
+           target="_blank" rel="noopener">
+          <span class="stars">★★★★★</span>
+          <span class="rating-num">4.9</span>
+          <span class="rating-note">на Яндекс Картах</span>
+        </a>
       </section>
 
       <!-- ЛИПКАЯ НАВИГАЦИЯ -->
@@ -834,8 +1062,17 @@
       <!-- ОТЗЫВЫ -->
       <h2 class="section-title" id="reviews">Отзывы о нас</h2>
 
+      <div class="reviews-top">
+        <a class="review-leave"
+           href="https://yandex.by/maps/org/women_s_auto_league/142430240758/reviews/"
+           target="_blank" rel="noopener">
+          Оставить отзыв
+        </a>
+      </div>
+
       <div class="html-block">
         <iframe id="elfReviews"
+                loading="lazy"
                 onload="iFrameResize(this)"
                 src="https://a24ee82c351e4f17ae64b357730d2b7d.elf.site"
                 style="width: 100%; border: none;">
@@ -941,6 +1178,14 @@
 
       <!-- ПРАЙС -->
       <h2 class="section-title" id="price">Прайс</h2>
+
+      <div class="price-search-wrap">
+        <input type="text"
+               id="priceSearch"
+               class="price-search"
+               placeholder="Найти услугу — например, «масло» или «шиномонтаж»"
+               autocomplete="off">
+      </div>
 
       <div class="price-section">
         <div class="price-category">Услуги СТО</div>
@@ -1186,6 +1431,20 @@
         </iframe>
       </div>
 
+      <div class="address-row">
+        <span>Минск, п-к Сухорукие, Базовская улица, 1А/4</span>
+        <button class="copy-btn" id="copyAddress" type="button">Скопировать</button>
+      </div>
+
+      <div class="map-links">
+        <a href="https://yandex.by/maps/?ll=27.744288%2C53.940054&mode=routes&rtext=~53.940096%2C27.744380&rtt=auto&ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D142430240758&z=16"
+           target="_blank" rel="noopener">Яндекс</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Минск%2C%20Базовская%20улица%2C%201А%2F4"
+           target="_blank" rel="noopener">Google</a>
+        <a href="https://2gis.by/minsk/search/Базовская%20улица%201А%2F4"
+           target="_blank" rel="noopener">2ГИС</a>
+      </div>
+
       <a class="link-block"
          href="https://yandex.by/maps/?ll=27.744288%2C53.940054&mode=routes&rtext=~53.940096%2C27.744380&rtt=auto&ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D142430240758&z=16"
          target="_blank" rel="noopener">
@@ -1201,8 +1460,15 @@
         </div>
       </a>
 
+      <footer class="footer">
+        © Женская авто Лига, 2026 · <a href="#top">Наверх ↑</a>
+      </footer>
+
     </div>
   </div>
+
+  <!-- КНОПКА «НАВЕРХ» -->
+  <button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
 
   <!-- ЛИПКАЯ ПАНЕЛЬ CTA ДЛЯ ТЕЛЕФОНА -->
   <div class="mobile-cta">
@@ -1225,6 +1491,7 @@
     (function () {
       'use strict';
 
+      // ===== НАВИГАЦИЯ =====
       var navLinks = document.querySelectorAll('.sticky-nav a');
       var stickyNav = document.querySelector('.sticky-nav');
 
@@ -1289,6 +1556,12 @@
         });
       });
 
+      // Активный пункт при открытии по хэшу
+      if (location.hash) {
+        var initialId = location.hash.substring(1);
+        if (document.getElementById(initialId)) setActive(initialId);
+      }
+
       if ('IntersectionObserver' in window && observedElements.length) {
         var observer = new IntersectionObserver(function (entries) {
           var bestEntry = null;
@@ -1311,10 +1584,114 @@
         }
       });
 
+      // ===== СТАТУС «ОТКРЫТО / ЗАКРЫТО» (по Минску, UTC+3) =====
+      function updateOpenStatus() {
+        var el = document.getElementById('openStatus');
+        if (!el) return;
+        var now = new Date();
+        var utc = now.getTime() + now.getTimezoneOffset() * 60000;
+        var minsk = new Date(utc + 3 * 3600000);
+        var day = minsk.getDay(); // 0 — воскресенье, 1 — понедельник
+        var total = minsk.getHours() * 60 + minsk.getMinutes();
+        var openAt = 9 * 60;
+        var closeAt = 18 * 60;
+        var isWorkday = day >= 1 && day <= 5;
+        var isOpen = isWorkday && total >= openAt && total < closeAt;
+
+        if (isOpen) {
+          el.textContent = 'Открыто до 18:00';
+          el.className = 'hero-status is-open';
+        } else {
+          var nextText = 'откроемся в 9:00';
+          if (isWorkday && total >= closeAt) nextText = 'откроемся завтра в 9:00';
+          else if (day === 6) nextText = 'откроемся в понедельник в 9:00';
+          else if (day === 0) nextText = 'откроемся завтра в 9:00';
+          el.textContent = 'Закрыто · ' + nextText;
+          el.className = 'hero-status is-closed';
+        }
+      }
+      updateOpenStatus();
+      setInterval(updateOpenStatus, 60000);
+
+      // ===== КНОПКА «НАВЕРХ» =====
+      var toTop = document.getElementById('toTop');
+      if (toTop) {
+        window.addEventListener('scroll', function () {
+          if (window.pageYOffset > 400) toTop.classList.add('visible');
+          else toTop.classList.remove('visible');
+        });
+        toTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // ===== КОПИРОВАТЬ АДРЕС =====
+      var copyBtn = document.getElementById('copyAddress');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var text = 'Минск, п-к Сухорукие, Базовская улица, 1А/4';
+          function done() {
+            copyBtn.textContent = 'Скопировано';
+            setTimeout(function () { copyBtn.textContent = 'Скопировать'; }, 1500);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+          } else {
+            fallbackCopy(text, done);
+          }
+        });
+      }
+
+      function fallbackCopy(text, cb) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      // ===== ПОИСК ПО ПРАЙСУ =====
+      var searchInput = document.getElementById('priceSearch');
+      if (searchInput) {
+        searchInput.addEventListener('input', filterPrices);
+      }
+
+      function filterPrices() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var items = document.querySelectorAll('.price-item');
+        items.forEach(function (item) {
+          var nameEl = item.querySelector('.price-name');
+          var name = nameEl ? nameEl.textContent.toLowerCase() : '';
+          item.style.display = (!q || name.indexOf(q) !== -1) ? '' : 'none';
+        });
+
+        // Скрываем категорию, если под ней не осталось видимых услуг
+        var cats = document.querySelectorAll('.price-category');
+        cats.forEach(function (cat) {
+          var next = cat.nextElementSibling;
+          var anyVisible = false;
+          while (next && !next.classList.contains('price-category')) {
+            if (next.classList.contains('price-item') && next.style.display !== 'none') {
+              anyVisible = true;
+              break;
+            }
+            next = next.nextElementSibling;
+          }
+          cat.style.display = anyVisible ? '' : 'none';
+        });
+      }
+
       // ============================================================
-      // ПРИВЯЗКА ЦЕН К GOOGLE ТАБЛИЦЕ
+      // ПРИВЯЗКА ЦЕН К GOOGLE ТАБЛИЦЕ (с кэшем и подсветкой)
       // ============================================================
       var CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS_pgHj6yhoo40srzXAEfI4--_ITOX-BqSdlp7K_vNAkzuWyDNibWTP5_90ceGLFW1r3iRXIxaFN0Gh/pub?gid=0&single=true&output=csv';
+
+      var CACHE_KEY = 'wal_prices_v1';
+      var CACHE_TTL = 10 * 60 * 1000; // 10 минут
 
       function normalize(str) {
         if (!str) return '';
@@ -1370,12 +1747,10 @@
       function fetchCSV(url) {
         var busted = url + (url.indexOf('?') === -1 ? '?' : '&') + 't=' + Date.now();
         var attempts = [
-          { name: 'прямой fetch', fn: function () { return fetchWithTimeout(busted, {}, 10000).then(function (r) { return r.text(); }); } },
-          { name: 'proxy.cors.dev', fn: function () { return fetchWithTimeout('https://proxy.cors.dev/' + busted, {}, 10000).then(function (r) { return r.text(); }); } },
-          { name: 'api.cors.lol', fn: function () { return fetchWithTimeout('https://api.cors.lol/?url=' + encodeURIComponent(busted), {}, 10000).then(function (r) { return r.text(); }); } },
-          { name: 'thingproxy', fn: function () { return fetchWithTimeout('https://thingproxy.freeboard.io/fetch/' + busted, {}, 10000).then(function (r) { return r.text(); }); } },
-          { name: 'allorigins (/get)', fn: function () { return fetchWithTimeout('https://api.allorigins.win/get?url=' + encodeURIComponent(busted), {}, 10000).then(function (r) { return r.json(); }).then(function (json) { if (!json || typeof json.contents !== 'string') throw new Error('пустой contents'); return json.contents; }); } },
-          { name: 'corsproxy.io', fn: function () { return fetchWithTimeout('https://corsproxy.io/?' + encodeURIComponent(busted), {}, 10000).then(function (r) { return r.text(); }); } }
+          { name: 'прямой fetch', fn: function () { return fetchWithTimeout(busted, {}, 4000).then(function (r) { return r.text(); }); } },
+          { name: 'proxy.cors.dev', fn: function () { return fetchWithTimeout('https://proxy.cors.dev/' + busted, {}, 4000).then(function (r) { return r.text(); }); } },
+          { name: 'api.cors.lol', fn: function () { return fetchWithTimeout('https://api.cors.lol/?url=' + encodeURIComponent(busted), {}, 4000).then(function (r) { return r.text(); }); } },
+          { name: 'allorigins (/get)', fn: function () { return fetchWithTimeout('https://api.allorigins.win/get?url=' + encodeURIComponent(busted), {}, 4000).then(function (r) { return r.json(); }).then(function (json) { if (!json || typeof json.contents !== 'string') throw new Error('пустой contents'); return json.contents; }); } }
         ];
 
         var idx = 0;
@@ -1397,7 +1772,65 @@
         return next();
       }
 
+      // --- Кэш ---
+      function loadCache() {
+        try {
+          var raw = localStorage.getItem(CACHE_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          if (!parsed || !parsed.ts || !parsed.map) return null;
+          if (Date.now() - parsed.ts > CACHE_TTL) return null;
+          return parsed.map;
+        } catch (e) { return null; }
+      }
+
+      function saveCache(map) {
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), map: map })); } catch (e) {}
+      }
+
+      // --- Применение готовой карты { service: "от X BYN" } ---
+      function applyPriceMap(map, highlight) {
+        var changed = 0;
+        Object.keys(map).forEach(function (service) {
+          var nameEl = document.querySelector('[data-service="' + service.replace(/"/g, '\\"') + '"]');
+          if (!nameEl) return;
+          var item = nameEl.closest('.price-item');
+          if (!item) return;
+          var valEl = item.querySelector('.price-value');
+          if (!valEl) return;
+          var newText = map[service];
+          if (valEl.textContent !== newText) {
+            valEl.textContent = newText;
+            changed++;
+            if (highlight) {
+              item.classList.add('price-flash');
+              setTimeout(function () { item.classList.remove('price-flash'); }, 1300);
+            }
+          }
+        });
+        return changed;
+      }
+
+      function collectCurrentPrices() {
+        var map = {};
+        document.querySelectorAll('.price-item').forEach(function (item) {
+          var nameEl = item.querySelector('[data-service]');
+          var valEl = item.querySelector('.price-value');
+          if (!nameEl || !valEl) return;
+          map[nameEl.getAttribute('data-service')] = valEl.textContent;
+        });
+        return map;
+      }
+
       function applyPrices() {
+        // 1) Сначала показываем кэш, если свежий — цены видны мгновенно
+        var cached = loadCache();
+        if (cached) {
+          var c = applyPriceMap(cached, false);
+          console.log('[Прайс] Применён кэш, обновлено:', c);
+        }
+
+        // 2) В фоне тянем свежие данные
         fetchCSV(CSV_URL)
           .then(function (csvText) {
             console.log('[Прайс] CSV получен, длина:', csvText.length);
@@ -1405,16 +1838,8 @@
             console.log('[Прайс] Разобрано строк CSV:', rows.length);
             if (rows.length < 2) { console.warn('[Прайс] В CSV меньше 2 строк'); return; }
 
-            var priceMap = new Map();
-            document.querySelectorAll('.price-item').forEach(function (item) {
-              var nameEl = item.querySelector('[data-service]');
-              if (!nameEl) return;
-              var normName = normalize(nameEl.getAttribute('data-service'));
-              var valEl = item.querySelector('.price-value');
-              if (normName && valEl) priceMap.set(normName, valEl);
-            });
-
             var updated = 0, notFound = 0;
+
             for (var r = 1; r < rows.length; r++) {
               var cols = rows[r];
               if (!cols || cols.length < 3) continue;
@@ -1424,28 +1849,47 @@
               if (!serviceName || !priceFrom) continue;
 
               var normService = normalize(serviceName);
-              var target = priceMap.get(normService);
-              if (!target) {
-                for (var entry of priceMap.entries()) {
-                  if (entry[0].indexOf(normService) !== -1 || normService.indexOf(entry[0]) !== -1) {
-                    target = entry[1];
+              var targetNameEl = null;
+
+              // Ищем по data-service, сначала точное нормализованное совпадение
+              var allNameEls = document.querySelectorAll('[data-service]');
+              for (var q = 0; q < allNameEls.length; q++) {
+                var ds = allNameEls[q].getAttribute('data-service');
+                if (normalize(ds) === normService) { targetNameEl = allNameEls[q]; break; }
+              }
+              // Если не нашли — по подстроке
+              if (!targetNameEl) {
+                for (var q2 = 0; q2 < allNameEls.length; q2++) {
+                  var ds2 = normalize(allNameEls[q2].getAttribute('data-service'));
+                  if (ds2.indexOf(normService) !== -1 || normService.indexOf(ds2) !== -1) {
+                    targetNameEl = allNameEls[q2];
                     break;
                   }
                 }
               }
 
-              if (target) {
-                var newText = 'от ' + priceFrom + ' ' + (currency || 'BYN');
-                if (target.textContent !== newText) {
-                  target.textContent = newText;
-                  updated++;
-                  console.log('[Прайс] Обновлено:', serviceName, '->', newText);
+              if (targetNameEl) {
+                var item = targetNameEl.closest('.price-item');
+                var valEl = item ? item.querySelector('.price-value') : null;
+                if (valEl) {
+                  var newText = 'от ' + priceFrom + ' ' + (currency || 'BYN');
+                  if (valEl.textContent !== newText) {
+                    valEl.textContent = newText;
+                    updated++;
+                    item.classList.add('price-flash');
+                    setTimeout(function (it) { return function () { it.classList.remove('price-flash'); }; }(item), 1300);
+                    console.log('[Прайс] Обновлено:', serviceName, '->', newText);
+                  }
                 }
               } else {
                 notFound++;
                 console.warn('[Прайс] Не найдено в HTML:', serviceName);
               }
             }
+
+            // Сохраняем в кэш актуальное состояние
+            saveCache(collectCurrentPrices());
+
             console.log('[Прайс] Итого обновлено цен:', updated, '| не найдено:', notFound);
           })
           .catch(function (err) { console.error('[Прайс] Ошибка:', err); });
@@ -1453,6 +1897,7 @@
 
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyPrices);
       else applyPrices();
+
     })();
   </script>
 
