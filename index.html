@@ -57,35 +57,39 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.2.10/iframeResizer.min.js"></script>
 
   <style>
     :root {
-      --color-primary: #1e4e5f;
-      --color-primary-dark: #143b47;
-      --color-accent: #f39c4a;
-      --color-bg: #f6f1eb;
-      --color-bg-2: #fdfaf6;
+      /* Приглушённый глубокий петроль / тёмный бирюзово-сланцевый #2F5D62 */
+      --color-bg: #F8FAFC;
+      --color-bg-2: #F8FAFC;
       --color-card: #ffffff;
-      --color-soft: #f0e6d8;
-      --color-link-bg: #f0e6d8;
-      --color-link-bg-hover: #e8dbc7;
-      --color-border: rgba(30, 78, 95, 0.12);
-      --color-nav-bg: #1e4e5f;
+      --color-primary: #2F5D62;
+      --color-primary-dark: #214347;
+      --color-accent: #2F5D62;
+      --color-soft: #EBF2F3;
+      --color-link-bg: #EBF2F3;
+      --color-link-bg-hover: #DCE9EB;
+      --color-border: rgba(47, 93, 98, 0.28);
+
+      --color-nav-bg: #2F5D62;
       --color-nav-text: #ffffff;
       --color-nav-active-bg: #ffffff;
-      --color-nav-active-text: #1e4e5f;
-      --radius: 12px;
+      --color-nav-active-text: #2F5D62;
 
-      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-heading: 'Montserrat', 'Lato', sans-serif;
+      --radius: 6px;
 
-      --fs-body: 15px;
-      --fs-link-title: 16px;
-      --fs-link-subtitle: 13px;
-      --fs-heading-h3: 22px;
+      /* Единый шрифт Unbounded */
+      --font-heading: 'Unbounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'Unbounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --fs-body: 14px;
+      --fs-link-title: 14px;
+      --fs-link-subtitle: 11.5px;
+      --fs-heading-h3: 20px;
 
       --content-width: 640px;
       --nav-height: 48px;
@@ -93,10 +97,10 @@
 
     @media (max-width: 600px) {
       :root {
-        --fs-body: 14px;
-        --fs-link-title: 15px;
-        --fs-link-subtitle: 12px;
-        --fs-heading-h3: 19px;
+        --fs-body: 13px;
+        --fs-link-title: 13px;
+        --fs-link-subtitle: 11px;
+        --fs-heading-h3: 17px;
         --nav-height: 96px;
       }
     }
@@ -115,7 +119,7 @@
       font-size: var(--fs-body);
       color: var(--color-primary);
       background-color: var(--color-bg);
-      line-height: 1.45;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: clip;
@@ -125,22 +129,26 @@
     ul { list-style: none; }
     img { max-width: 100%; height: auto; display: block; }
 
+    button, input, textarea, select { font-family: inherit; }
+
     .theme-bg {
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
       z-index: -2;
-      background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-2) 60%);
+      background-color: var(--color-bg);
     }
 
-    .theme-bg::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 20% 0%, rgba(243, 156, 74, 0.08), transparent 55%),
-                  radial-gradient(circle at 90% 10%, rgba(30, 78, 95, 0.06), transparent 50%);
+    .ny-decor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
       pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'><g fill='%232F5D62' fill-opacity='0.13'><circle cx='20' cy='30' r='1.5'/><circle cx='130' cy='70' r='1.8'/><circle cx='230' cy='150' r='1.4'/><circle cx='70' cy='200' r='1.6'/><circle cx='190' cy='240' r='1.3'/><circle cx='40' cy='170' r='1.2'/><circle cx='240' cy='30' r='1.5'/><circle cx='110' cy='120' r='1.1'/><circle cx='170' cy='40' r='1.3'/></g></svg>");
+      background-size: 260px 260px;
     }
+    body.no-ny .ny-decor { display: none; }
 
     .main {
       position: relative;
@@ -173,49 +181,48 @@
       width: 190px;
       height: auto;
       display: block;
-      border-radius: 12px;
       background: transparent;
       padding: 0;
-      box-shadow: 0 8px 24px rgba(30, 78, 95, 0.16);
+      border-radius: 0;
+      box-shadow: none;
     }
 
     .hero-title {
       font-family: var(--font-heading);
-      font-size: 26px;
+      font-size: 21px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
-      line-height: 1.2;
+      letter-spacing: 0;
+      line-height: 1.25;
       color: var(--color-primary);
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .hero-subtitle {
-      font-family: var(--font-heading);
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.2px;
       color: var(--color-primary);
       opacity: 0.85;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
-    /* Телефон + статус «открыто/закрыто» */
     .hero-meta {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin-top: 10px;
+      margin-top: 12px;
       flex-wrap: wrap;
     }
 
     .hero-phone {
       font-family: var(--font-heading);
-      font-size: 17px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--color-primary);
-      letter-spacing: 0.3px;
+      letter-spacing: 0;
       white-space: nowrap;
     }
 
@@ -224,59 +231,55 @@
       align-items: center;
       gap: 6px;
       font-family: var(--font-body);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 400;
       color: var(--color-primary);
-      opacity: 0.9;
+      opacity: 0.85;
       white-space: nowrap;
     }
 
     .hero-status::before {
       content: '';
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #22c55e;
+      background: #16a34a;
       display: inline-block;
       flex-shrink: 0;
     }
 
-    .hero-status.is-closed::before { background: #ef4444; }
+    .hero-status.is-closed::before { background: #dc2626; }
 
     .trust-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin: 14px auto 0;
-      padding: 9px 18px;
-      background: #ffffff;
+      margin: 16px auto 0;
+      padding: 6px 14px;
+      background: transparent;
       border: 1px solid var(--color-border);
       border-radius: 999px;
       font-family: var(--font-heading);
       font-weight: 700;
-      font-size: 14px;
+      font-size: 11.5px;
       color: var(--color-primary);
-      box-shadow: 0 6px 18px rgba(30, 78, 95, 0.10);
-      transition: transform .15s, box-shadow .2s;
+      transition: border-color .2s;
     }
 
-    .trust-badge:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 22px rgba(30, 78, 95, 0.16);
-    }
+    .trust-badge:hover { border-color: var(--color-primary); }
 
     .trust-badge .stars {
-      color: #f5a623;
+      color: var(--color-primary);
       letter-spacing: 1px;
-      font-size: 14px;
+      font-size: 12px;
     }
 
-    .trust-badge .rating-num { font-size: 16px; }
+    .trust-badge .rating-num { font-size: 12.5px; font-weight: 800; }
 
     .trust-badge .rating-note {
       font-family: var(--font-body);
       font-weight: 400;
-      font-size: 12px;
+      font-size: 10.5px;
       opacity: 0.8;
     }
 
@@ -284,7 +287,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin: 16px 0 6px;
+      margin: 18px 0 6px;
     }
 
     .cta {
@@ -292,25 +295,23 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 15px 14px;
-      border-radius: 12px;
+      padding: 13px 10px;
+      border-radius: var(--radius);
       font-family: var(--font-heading);
-      font-size: 14px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
-      line-height: 1.15;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
       text-align: center;
-      transition: transform .1s, box-shadow .2s, background-color .2s;
+      transition: opacity .2s, background-color .2s;
       cursor: pointer;
       border: none;
     }
 
-    .cta:active { transform: scale(0.98); }
-
     .cta svg {
-      width: 18px;
-      height: 18px;
+      width: 15px;
+      height: 15px;
       stroke: currentColor;
       fill: none;
       flex-shrink: 0;
@@ -319,40 +320,35 @@
     .cta-primary {
       background-color: var(--color-primary);
       color: #ffffff;
-      box-shadow: 0 6px 18px rgba(30, 78, 95, 0.28);
     }
 
-    .cta-primary:hover {
-      background-color: var(--color-primary-dark);
-      box-shadow: 0 8px 22px rgba(30, 78, 95, 0.38);
-    }
+    .cta-primary:hover { background-color: var(--color-primary-dark); }
 
     .cta-secondary {
-      background-color: #ffffff;
+      background-color: transparent;
       color: var(--color-primary);
-      border: 2px solid var(--color-primary);
+      border: 1px solid var(--color-primary);
     }
 
     .cta-secondary:hover { background-color: var(--color-soft); }
 
-    /* Компактная мобильная шапка — разделы видны сразу */
     @media (max-width: 600px) {
       .hero { padding: 10px 0 4px; }
       .hero-logo { margin: 0 auto 4px; }
       .hero-logo img { width: 104px; }
-      .hero-title { font-size: 18px; margin-top: 4px; }
-      .hero-subtitle { font-size: 12px; margin-top: 2px; }
-      .hero-meta { margin-top: 4px; gap: 6px; }
-      .hero-phone { font-size: 13px; }
-      .hero-status { font-size: 10px; gap: 4px; }
-      .hero-status::before { width: 6px; height: 6px; }
-      .trust-badge { margin-top: 6px; padding: 4px 10px; font-size: 11px; gap: 5px; }
-      .trust-badge .stars { font-size: 10px; letter-spacing: 0; }
-      .trust-badge .rating-num { font-size: 12px; }
-      .trust-badge .rating-note { font-size: 9px; }
+      .hero-title { font-size: 15px; margin-top: 4px; }
+      .hero-subtitle { font-size: 10px; margin-top: 4px; }
+      .hero-meta { margin-top: 6px; gap: 6px; }
+      .hero-phone { font-size: 11.5px; }
+      .hero-status { font-size: 9px; gap: 4px; }
+      .hero-status::before { width: 5px; height: 5px; }
+      .trust-badge { margin-top: 6px; padding: 3px 10px; font-size: 9.5px; gap: 5px; }
+      .trust-badge .stars { font-size: 9px; letter-spacing: 0; }
+      .trust-badge .rating-num { font-size: 10.5px; }
+      .trust-badge .rating-note { font-size: 8px; }
       .hero-cta { grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 2px; }
-      .cta { padding: 9px 6px; font-size: 11px; border-radius: 9px; letter-spacing: 0.2px; }
-      .cta svg { width: 14px; height: 14px; }
+      .cta { padding: 8px 4px; font-size: 8.5px; }
+      .cta svg { width: 12px; height: 12px; }
       .sticky-nav { margin-top: 8px; margin-bottom: 14px; }
     }
 
@@ -368,7 +364,6 @@
       margin-right: calc(50% - 50vw);
       margin-top: 16px;
       margin-bottom: 22px;
-      box-shadow: 0 4px 16px rgba(30, 78, 95, 0.22);
     }
 
     .sticky-nav ul {
@@ -387,21 +382,21 @@
       justify-content: center;
       height: 100%;
       min-height: 46px;
-      padding: 8px 4px;
+      padding: 8px 3px;
       font-family: var(--font-heading);
-      font-size: 11px;
+      font-size: 8px;
       font-weight: 600;
       color: var(--color-nav-text);
       text-transform: uppercase;
-      letter-spacing: 0.3px;
+      letter-spacing: 0;
       text-align: center;
-      line-height: 1.15;
+      line-height: 1.2;
       transition: background-color .2s, color .2s;
       white-space: normal;
       word-break: break-word;
     }
 
-    .sticky-nav a:hover { background-color: rgba(255, 255, 255, 0.14); }
+    .sticky-nav a:hover { background-color: rgba(255, 255, 255, 0.18); }
 
     .sticky-nav a.active {
       background-color: var(--color-nav-active-bg);
@@ -414,7 +409,7 @@
       .sticky-nav a {
         min-height: 38px;
         padding: 6px 2px;
-        font-size: 9.5px;
+        font-size: 7.5px;
       }
     }
 
@@ -425,42 +420,41 @@
        ============================================================ */
     .section-title {
       font-family: var(--font-heading);
-      font-size: 22px;
+      font-size: 19px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0;
       line-height: 1.25;
       color: var(--color-primary);
       text-align: center;
       padding: 12px 4px 6px;
-      margin: 22px 0 8px;
+      margin: 28px 0 10px;
       position: relative;
     }
 
     .section-title::after {
       content: '';
       display: block;
-      width: 64px;
-      height: 4px;
+      width: 40px;
+      height: 3px;
       background: var(--color-accent);
-      border-radius: 2px;
-      margin: 8px auto 0;
+      margin: 10px auto 0;
     }
 
     @media (max-width: 600px) {
-      .section-title { font-size: 19px; margin: 18px 0 6px; }
-      .section-title::after { width: 52px; height: 3px; }
+      .section-title { font-size: 15px; margin: 20px 0 8px; }
+      .section-title::after { width: 32px; height: 2px; }
     }
 
     .subheading {
       font-family: var(--font-heading);
-      font-size: 15px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--color-primary);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.2px;
       text-align: center;
-      padding: 12px 4px 4px;
+      padding: 14px 4px 6px;
     }
 
     /* ============================================================
@@ -470,26 +464,24 @@
       display: flex;
       align-items: center;
       width: 100%;
-      padding: 14px 18px;
-      margin: 10px 0;
-      background-color: var(--color-link-bg);
+      padding: 14px 16px;
+      margin: 8px 0;
+      background-color: var(--color-card);
       border-radius: var(--radius);
       border: 1px solid var(--color-border);
       color: var(--color-primary);
-      transition: background-color .2s, transform .1s, box-shadow .2s;
+      transition: background-color .2s, border-color .2s;
       cursor: pointer;
     }
 
     .link-block:hover {
-      background-color: var(--color-link-bg-hover);
-      box-shadow: 0 4px 14px rgba(30, 78, 95, 0.10);
+      background-color: var(--color-link-bg);
+      border-color: var(--color-primary);
     }
-
-    .link-block:active { transform: scale(0.99); }
 
     .link-block .link-icon {
       flex-shrink: 0;
-      width: 26px; height: 26px;
+      width: 22px; height: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -498,7 +490,7 @@
     }
 
     .link-block .link-icon svg {
-      width: 22px; height: 22px;
+      width: 20px; height: 20px;
       stroke: currentColor;
       fill: none;
     }
@@ -510,43 +502,34 @@
       font-size: var(--fs-link-title);
       font-weight: 700;
       text-transform: uppercase;
-      line-height: 1.2;
+      line-height: 1.3;
       color: var(--color-primary);
-      letter-spacing: 0.3px;
+      letter-spacing: 0;
       word-wrap: break-word;
     }
 
     .link-block .link-subtitle {
       font-family: var(--font-body);
       font-size: var(--fs-link-subtitle);
-      font-weight: 400;
-      line-height: 1.3;
+      font-weight: 300;
+      line-height: 1.35;
       color: var(--color-primary);
-      opacity: 0.8;
+      opacity: 0.85;
       margin-top: 3px;
       text-transform: none;
     }
 
-    .link-block.brand { color: #ffffff; border-color: transparent; }
-    .link-block.brand .link-icon { color: #ffffff; }
-    .link-block.brand .link-title { color: #ffffff; }
-    .link-block.brand .link-subtitle { color: rgba(255, 255, 255, 0.88); }
-
-    .link-block.brand-telegram { background-color: #0088cc; }
-    .link-block.brand-telegram:hover { background-color: #0077b3; }
-
-    .link-block.brand-viber { background-color: #7360f2; }
-    .link-block.brand-viber:hover { background-color: #5c4ad4; }
-
-    .link-block.brand-instagram {
-      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    .link-block.brand {
+      background-color: var(--color-card);
+      border-color: var(--color-border);
     }
-    .link-block.brand-instagram:hover {
-      background: linear-gradient(45deg, #e6683c 0%, #dc2743 50%, #bc1888 100%);
+    .link-block.brand .link-icon { color: var(--color-primary); }
+    .link-block.brand .link-title { color: var(--color-primary); }
+    .link-block.brand .link-subtitle { color: var(--color-primary); }
+    .link-block.brand:hover {
+      background-color: var(--color-link-bg);
+      border-color: var(--color-primary);
     }
-
-    .link-block.brand-tiktok { background-color: #000000; }
-    .link-block.brand-tiktok:hover { background-color: #222222; }
 
     /* ============================================================
        МЕДИА-БЛОК
@@ -554,9 +537,9 @@
     .media-block {
       background-color: var(--color-card);
       border-radius: var(--radius);
-      padding: 6px 16px;
-      margin: 10px 0;
-      box-shadow: 0 2px 10px rgba(30, 78, 95, 0.06);
+      border: 1px solid var(--color-border);
+      padding: 4px 16px;
+      margin: 8px 0;
     }
 
     .media-block li {
@@ -570,98 +553,98 @@
 
     .media-block .media-icon {
       flex-shrink: 0;
-      width: 22px; height: 22px;
+      width: 20px; height: 20px;
       margin-right: 12px;
-      margin-top: 1px;
+      margin-top: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--color-accent);
+      color: var(--color-primary);
     }
 
-    .media-block .media-icon svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
+    .media-block .media-icon svg { width: 16px; height: 16px; fill: currentColor; stroke: none; }
 
     .media-block .media-body { flex: 1 1 auto; min-width: 0; }
 
     .media-block .media-title {
       font-family: var(--font-heading);
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 10.5px;
+      font-weight: 700;
       color: var(--color-primary);
-      line-height: 1.3;
+      line-height: 1.35;
+      text-transform: uppercase;
+      letter-spacing: 0;
     }
 
     .media-block .media-text {
       font-family: var(--font-body);
-      font-size: 14px;
+      font-size: 11.5px;
+      font-weight: 300;
       color: var(--color-primary);
       opacity: 0.8;
-      line-height: 1.35;
-      margin-top: 3px;
+      line-height: 1.45;
+      margin-top: 4px;
     }
 
-    .media-block.media-schedule li { justify-content: space-between; padding: 8px 0; }
+    .media-block.media-schedule li { justify-content: space-between; padding: 10px 0; }
 
     .media-block.media-schedule .media-title,
-    .media-block.media-schedule .media-text { margin: 0; font-size: 14px; font-weight: 600; }
+    .media-block.media-schedule .media-text { margin: 0; font-size: 11px; font-weight: 600; }
 
-    .media-block.media-schedule .media-text { font-weight: 400; opacity: 1; }
+    .media-block.media-schedule .media-text { font-family: var(--font-body); font-weight: 300; opacity: 1; }
 
     /* ============================================================
        ПРАЙС
        ============================================================ */
-    .price-search-wrap {
-      margin: 0 0 10px;
-    }
+    .price-search-wrap { margin: 0 0 10px; }
 
     .price-search {
       width: 100%;
       padding: 11px 14px;
-      border-radius: 10px;
+      border-radius: var(--radius);
       border: 1px solid var(--color-border);
       background: #ffffff;
       font-family: var(--font-body);
-      font-size: 14px;
+      font-size: 11.5px;
+      font-weight: 300;
       color: var(--color-primary);
       outline: none;
-      transition: border-color .2s, box-shadow .2s;
+      transition: border-color .2s;
     }
 
-    .price-search:focus {
-      border-color: var(--color-primary);
-      box-shadow: 0 0 0 3px rgba(30, 78, 95, 0.08);
-    }
+    .price-search::placeholder { color: rgba(47, 93, 98, 0.55); }
+    .price-search:focus { border-color: var(--color-primary); }
 
     .price-section {
       background-color: var(--color-card);
       border-radius: var(--radius);
-      padding: 18px 18px 10px;
-      margin: 10px 0;
-      box-shadow: 0 2px 10px rgba(30, 78, 95, 0.06);
+      border: 1px solid var(--color-border);
+      padding: 6px 18px 4px;
+      margin: 8px 0;
     }
 
     .price-category {
       font-family: var(--font-heading);
-      font-size: 14px;
+      font-size: 10.5px;
       font-weight: 800;
       color: var(--color-primary);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.2px;
       margin-top: 18px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       padding-bottom: 8px;
-      border-bottom: 2px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
     }
 
-    .price-category:first-child { margin-top: 0; }
+    .price-category:first-child { margin-top: 14px; }
 
     .price-item {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      padding: 9px 0;
-      border-bottom: 1px solid rgba(30, 78, 95, 0.08);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--color-border);
       transition: background-color .3s;
     }
 
@@ -670,15 +653,16 @@
     .price-name {
       flex: 1 1 auto;
       font-family: var(--font-body);
-      font-size: 14px;
+      font-size: 11.5px;
+      font-weight: 400;
       color: var(--color-primary);
-      line-height: 1.35;
+      line-height: 1.45;
     }
 
     .price-value {
       flex-shrink: 0;
       font-family: var(--font-heading);
-      font-size: 14px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--color-primary);
       white-space: nowrap;
@@ -686,53 +670,50 @@
 
     .price-note {
       font-family: var(--font-body);
-      font-size: 12px;
+      font-size: 10px;
+      font-weight: 300;
       color: var(--color-primary);
-      opacity: 0.7;
+      opacity: 0.75;
       text-align: center;
-      padding: 6px 0 8px;
+      padding: 10px 0 8px;
     }
 
-    /* Подсветка изменившейся цены */
     @keyframes priceFlash {
-      0% { background-color: rgba(243, 156, 74, 0.35); }
+      0% { background-color: rgba(47, 93, 98, 0.22); }
       100% { background-color: transparent; }
     }
 
-    .price-item.price-flash {
-      animation: priceFlash 1.2s ease;
-    }
+    .price-item.price-flash { animation: priceFlash 1.2s ease; }
 
     /* ============================================================
        АКЦИЯ
        ============================================================ */
     .promo-card {
-      background: linear-gradient(135deg, #ffffff 0%, var(--color-soft) 100%);
-      border: 2px solid var(--color-accent);
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-accent);
       border-radius: var(--radius);
-      padding: 20px 18px 16px;
-      margin: 10px 0;
-      box-shadow: 0 6px 20px rgba(243, 156, 74, 0.18);
-      text-align: center;
+      padding: 22px 20px 18px;
+      margin: 8px 0;
+      text-align: left;
     }
 
     .promo-card .promo-title {
       font-family: var(--font-heading);
-      font-size: 17px;
+      font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--color-primary);
-      letter-spacing: 0.3px;
-      margin-bottom: 10px;
-      line-height: 1.3;
+      letter-spacing: 0;
+      margin-bottom: 12px;
+      line-height: 1.35;
     }
 
     .promo-card .promo-list {
-      text-align: left;
-      display: inline-block;
-      margin: 0 auto 14px;
-      font-size: 15px;
-      line-height: 1.55;
+      margin: 0 0 16px;
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1.6;
     }
 
     .promo-card .promo-list li { margin-bottom: 4px; }
@@ -741,7 +722,7 @@
        HTML-БЛОК (iframe)
        ============================================================ */
     .html-block {
-      margin: 10px 0;
+      margin: 8px 0;
       border-radius: var(--radius);
       overflow: hidden;
       background-color: transparent;
@@ -761,15 +742,15 @@
 
     .yandex-reviews-wrapper iframe {
       width: 100%; height: 100%;
-      border: 1px solid #e6e6e6;
-      border-radius: 8px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
       box-sizing: border-box;
     }
 
     .yandex-reviews-caption {
       box-sizing: border-box;
       text-decoration: none;
-      color: #b3b3b3;
+      color: rgba(47, 93, 98, 0.6);
       font-size: 10px;
       font-family: 'YS Text', sans-serif;
       padding: 0 16px;
@@ -785,7 +766,6 @@
       white-space: nowrap;
     }
 
-    /* Кнопка «Оставить отзыв» */
     .reviews-top {
       text-align: center;
       margin: 0 0 8px;
@@ -793,31 +773,30 @@
 
     .review-leave {
       display: inline-block;
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
-      background: #ffffff;
+      background: transparent;
       border: 1px solid var(--color-border);
       font-family: var(--font-heading);
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 9.5px;
+      font-weight: 700;
       color: var(--color-primary);
       text-transform: uppercase;
-      letter-spacing: 0.3px;
-      transition: background-color .2s, box-shadow .2s;
+      letter-spacing: 0.2px;
+      transition: border-color .2s, background-color .2s;
     }
 
-    .review-leave:hover {
-      background: var(--color-soft);
-      box-shadow: 0 4px 12px rgba(30, 78, 95, 0.10);
-    }
+    .review-leave:hover { background: var(--color-soft); border-color: var(--color-primary); }
 
-    /* КАРТА */
+    /* ============================================================
+       КАРТА
+       ============================================================ */
     .yandex-map-wrapper {
       width: 100%;
       border-radius: var(--radius);
       overflow: hidden;
+      border: 1px solid var(--color-border);
       background-color: var(--color-card);
-      box-shadow: 0 2px 10px rgba(30, 78, 95, 0.08);
     }
 
     .yandex-map-wrapper iframe {
@@ -827,65 +806,64 @@
       border: none;
     }
 
-    /* Адрес + копирование */
     .address-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       background: var(--color-card);
-      border-radius: 10px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
       padding: 12px 14px;
-      margin: 10px 0;
-      font-size: 13px;
-      line-height: 1.35;
+      margin: 8px 0;
+      font-size: 10.5px;
+      line-height: 1.4;
     }
 
-    .address-row span {
-      flex: 1 1 auto;
-    }
+    .address-row span { flex: 1 1 auto; }
 
     .copy-btn {
-      background: var(--color-link-bg);
-      border: 1px solid var(--color-border);
-      border-radius: 8px;
+      background: transparent;
+      border: 1px solid var(--color-primary);
+      border-radius: var(--radius);
       padding: 6px 10px;
       font-family: var(--font-heading);
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 8.5px;
+      font-weight: 700;
       color: var(--color-primary);
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color .2s;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+      transition: background-color .2s, color .2s;
     }
 
-    .copy-btn:hover { background: var(--color-link-bg-hover); }
+    .copy-btn:hover { background: var(--color-primary); color: #ffffff; }
 
-    /* Кнопки карт */
     .map-links {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin: 10px 0;
+      margin: 8px 0;
     }
 
     .map-links a {
       flex: 1 1 auto;
       text-align: center;
       padding: 9px 10px;
-      border-radius: 8px;
-      background: var(--color-link-bg);
+      border-radius: var(--radius);
+      background: transparent;
       border: 1px solid var(--color-border);
       font-family: var(--font-heading);
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 9px;
+      font-weight: 700;
       color: var(--color-primary);
       text-transform: uppercase;
-      letter-spacing: 0.3px;
-      transition: background-color .2s;
+      letter-spacing: 0.2px;
+      transition: background-color .2s, border-color .2s;
     }
 
-    .map-links a:hover { background: var(--color-link-bg-hover); }
+    .map-links a:hover { background: var(--color-soft); border-color: var(--color-primary); }
 
     /* ============================================================
        ЛИПКАЯ ПАНЕЛЬ CTA НА ТЕЛЕФОНЕ
@@ -895,11 +873,10 @@
       position: fixed;
       bottom: 0; left: 0; right: 0;
       z-index: 1100;
-      background: #ffffff;
+      background: var(--color-bg);
       border-top: 1px solid var(--color-border);
       padding: 8px 10px;
       gap: 8px;
-      box-shadow: 0 -6px 20px rgba(30, 78, 95, 0.16);
     }
 
     .mobile-cta a {
@@ -908,18 +885,18 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 12px 6px;
-      border-radius: 10px;
+      padding: 11px 6px;
+      border-radius: var(--radius);
       font-family: var(--font-heading);
-      font-size: 12.5px;
+      font-size: 9.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       text-align: center;
     }
 
     .mobile-cta a svg {
-      width: 16px; height: 16px;
+      width: 14px; height: 14px;
       stroke: currentColor;
       fill: none;
       flex-shrink: 0;
@@ -928,31 +905,29 @@
     .mobile-cta .mcall { background: var(--color-primary); color: #ffffff; }
 
     .mobile-cta .mbook {
-      background: var(--color-link-bg);
+      background: transparent;
       color: var(--color-primary);
-      border: 1px solid var(--color-border);
+      border: 1px solid var(--color-primary);
     }
 
-    /* Кнопка «Наверх» */
     .to-top {
       position: fixed;
       right: 16px;
       bottom: 20px;
       z-index: 1050;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      border: none;
-      background: var(--color-primary);
-      color: #ffffff;
-      font-size: 20px;
+      border: 1px solid var(--color-border);
+      background: var(--color-card);
+      color: var(--color-primary);
+      font-size: 18px;
       line-height: 1;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(30, 78, 95, 0.35);
       opacity: 0;
       pointer-events: none;
       transform: translateY(10px);
-      transition: opacity .2s, transform .2s;
+      transition: opacity .2s, transform .2s, background-color .2s;
     }
 
     .to-top.visible {
@@ -961,13 +936,15 @@
       transform: translateY(0);
     }
 
-    /* Футер */
+    .to-top:hover { background: var(--color-primary); color: #ffffff; border-color: var(--color-primary); }
+
     .footer {
       text-align: center;
-      padding: 18px 16px 26px;
-      font-size: 12px;
+      padding: 24px 16px 24px;
+      font-size: 9.5px;
       color: var(--color-primary);
       opacity: 0.7;
+      letter-spacing: 0.2px;
     }
 
     .footer a {
@@ -978,26 +955,27 @@
 
     @media (max-width: 600px) {
       .mobile-cta { display: flex; }
-      body { padding-bottom: 68px; }
-      .to-top { bottom: 82px; right: 12px; width: 40px; height: 40px; font-size: 18px; }
+      body { padding-bottom: 66px; }
+      .to-top { bottom: 82px; right: 12px; width: 38px; height: 38px; font-size: 16px; }
     }
 
     @media (max-width: 600px) {
       .content { padding: 0 12px 32px; }
       .link-block { padding: 12px 14px; }
-      .link-block .link-icon { width: 22px; height: 22px; margin-right: 10px; }
-      .media-block { padding: 4px 12px; }
+      .link-block .link-icon { width: 20px; height: 20px; margin-right: 10px; }
+      .media-block { padding: 2px 12px; }
       .yandex-reviews-wrapper { height: 380px; }
-      .price-section { padding: 14px 14px 8px; }
+      .price-section { padding: 4px 14px 2px; }
       .yandex-map-wrapper iframe { height: 300px; }
-      .promo-card { padding: 16px 14px 12px; }
-      .address-row { font-size: 12px; padding: 10px 12px; }
+      .promo-card { padding: 18px 16px 14px; }
+      .address-row { font-size: 10px; padding: 10px 12px; }
     }
   </style>
 </head>
 <body>
 
   <div class="theme-bg"></div>
+  <div class="ny-decor"></div>
 
   <div class="main">
     <div class="content">
@@ -1356,7 +1334,7 @@
         </div>
       </a>
 
-      <a class="link-block brand brand-telegram"
+      <a class="link-block brand"
          href="https://t.me/MariaMogilatava" target="_blank" rel="noopener">
         <div class="link-icon">
           <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1369,7 +1347,7 @@
         </div>
       </a>
 
-      <a class="link-block brand brand-viber"
+      <a class="link-block brand"
          href="viber://chat?number=%2B375297600536">
         <div class="link-icon">
           <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1381,7 +1359,7 @@
         </div>
       </a>
 
-      <a class="link-block brand brand-instagram"
+      <a class="link-block brand"
          href="https://instagram.com/mariamogilatova/" target="_blank" rel="noopener">
         <div class="link-icon">
           <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1395,7 +1373,7 @@
         </div>
       </a>
 
-      <a class="link-block brand brand-tiktok"
+      <a class="link-block brand"
          href="https://www.tiktok.com/@marryauto" target="_blank" rel="noopener">
         <div class="link-icon">
           <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1467,10 +1445,8 @@
     </div>
   </div>
 
-  <!-- КНОПКА «НАВЕРХ» -->
   <button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
 
-  <!-- ЛИПКАЯ ПАНЕЛЬ CTA ДЛЯ ТЕЛЕФОНА -->
   <div class="mobile-cta">
     <a class="mcall" href="tel:+375297600536">
       <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1491,7 +1467,14 @@
     (function () {
       'use strict';
 
-      // ===== НАВИГАЦИЯ =====
+      (function () {
+        var now = new Date();
+        var m = now.getMonth();
+        var d = now.getDate();
+        var isNY = (m === 11) || (m === 0 && d <= 7);
+        if (!isNY) document.body.classList.add('no-ny');
+      })();
+
       var navLinks = document.querySelectorAll('.sticky-nav a');
       var stickyNav = document.querySelector('.sticky-nav');
 
@@ -1556,7 +1539,6 @@
         });
       });
 
-      // Активный пункт при открытии по хэшу
       if (location.hash) {
         var initialId = location.hash.substring(1);
         if (document.getElementById(initialId)) setActive(initialId);
@@ -1584,14 +1566,13 @@
         }
       });
 
-      // ===== СТАТУС «ОТКРЫТО / ЗАКРЫТО» (по Минску, UTC+3) =====
       function updateOpenStatus() {
         var el = document.getElementById('openStatus');
         if (!el) return;
         var now = new Date();
         var utc = now.getTime() + now.getTimezoneOffset() * 60000;
         var minsk = new Date(utc + 3 * 3600000);
-        var day = minsk.getDay(); // 0 — воскресенье, 1 — понедельник
+        var day = minsk.getDay();
         var total = minsk.getHours() * 60 + minsk.getMinutes();
         var openAt = 9 * 60;
         var closeAt = 18 * 60;
@@ -1613,7 +1594,6 @@
       updateOpenStatus();
       setInterval(updateOpenStatus, 60000);
 
-      // ===== КНОПКА «НАВЕРХ» =====
       var toTop = document.getElementById('toTop');
       if (toTop) {
         window.addEventListener('scroll', function () {
@@ -1625,7 +1605,6 @@
         });
       }
 
-      // ===== КОПИРОВАТЬ АДРЕС =====
       var copyBtn = document.getElementById('copyAddress');
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {
@@ -1654,7 +1633,6 @@
         cb();
       }
 
-      // ===== ПОИСК ПО ПРАЙСУ =====
       var searchInput = document.getElementById('priceSearch');
       if (searchInput) {
         searchInput.addEventListener('input', filterPrices);
@@ -1669,7 +1647,6 @@
           item.style.display = (!q || name.indexOf(q) !== -1) ? '' : 'none';
         });
 
-        // Скрываем категорию, если под ней не осталось видимых услуг
         var cats = document.querySelectorAll('.price-category');
         cats.forEach(function (cat) {
           var next = cat.nextElementSibling;
@@ -1685,13 +1662,10 @@
         });
       }
 
-      // ============================================================
-      // ПРИВЯЗКА ЦЕН К GOOGLE ТАБЛИЦЕ (с кэшем и подсветкой)
-      // ============================================================
       var CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS_pgHj6yhoo40srzXAEfI4--_ITOX-BqSdlp7K_vNAkzuWyDNibWTP5_90ceGLFW1r3iRXIxaFN0Gh/pub?gid=0&single=true&output=csv';
 
       var CACHE_KEY = 'wal_prices_v1';
-      var CACHE_TTL = 10 * 60 * 1000; // 10 минут
+      var CACHE_TTL = 10 * 60 * 1000;
 
       function normalize(str) {
         if (!str) return '';
@@ -1772,7 +1746,6 @@
         return next();
       }
 
-      // --- Кэш ---
       function loadCache() {
         try {
           var raw = localStorage.getItem(CACHE_KEY);
@@ -1788,7 +1761,6 @@
         try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), map: map })); } catch (e) {}
       }
 
-      // --- Применение готовой карты { service: "от X BYN" } ---
       function applyPriceMap(map, highlight) {
         var changed = 0;
         Object.keys(map).forEach(function (service) {
@@ -1823,14 +1795,12 @@
       }
 
       function applyPrices() {
-        // 1) Сначала показываем кэш, если свежий — цены видны мгновенно
         var cached = loadCache();
         if (cached) {
           var c = applyPriceMap(cached, false);
           console.log('[Прайс] Применён кэш, обновлено:', c);
         }
 
-        // 2) В фоне тянем свежие данные
         fetchCSV(CSV_URL)
           .then(function (csvText) {
             console.log('[Прайс] CSV получен, длина:', csvText.length);
@@ -1851,13 +1821,11 @@
               var normService = normalize(serviceName);
               var targetNameEl = null;
 
-              // Ищем по data-service, сначала точное нормализованное совпадение
               var allNameEls = document.querySelectorAll('[data-service]');
               for (var q = 0; q < allNameEls.length; q++) {
                 var ds = allNameEls[q].getAttribute('data-service');
                 if (normalize(ds) === normService) { targetNameEl = allNameEls[q]; break; }
               }
-              // Если не нашли — по подстроке
               if (!targetNameEl) {
                 for (var q2 = 0; q2 < allNameEls.length; q2++) {
                   var ds2 = normalize(allNameEls[q2].getAttribute('data-service'));
@@ -1887,9 +1855,7 @@
               }
             }
 
-            // Сохраняем в кэш актуальное состояние
             saveCache(collectCurrentPrices());
-
             console.log('[Прайс] Итого обновлено цен:', updated, '| не найдено:', notFound);
           })
           .catch(function (err) { console.error('[Прайс] Ошибка:', err); });
